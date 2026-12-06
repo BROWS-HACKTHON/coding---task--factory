@@ -1,0 +1,61 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\Ellur Gowrav\coding-task-factory
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.9
+collected 6 items
+
+..\..\..\generated_tasks\task_04_config_integration\tests\test_feature.py F [ 16%]
+FFFFF                                                                    [100%]
+
+================================== FAILURES ===================================
+_______________________ test_load_config_json_toml_ini ________________________
+..\..\..\generated_tasks\task_04_config_integration\tests\test_feature.py:17: in test_load_config_json_toml_ini
+    assert click.load_config(jfile) == {"host": "127.0.0.1", "tool": {"app": {"port": 9000}}}
+           ^^^^^^^^^^^^^^^^^
+src\click\__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: load_config
+___________________________ test_load_config_errors ___________________________
+..\..\..\generated_tasks\task_04_config_integration\tests\test_feature.py:32: in test_load_config_errors
+    click.load_config(tmp_path / "missing.json")
+    ^^^^^^^^^^^^^^^^^
+src\click\__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: load_config
+________________ test_context_apply_config_merge_and_override _________________
+..\..\..\generated_tasks\task_04_config_integration\tests\test_feature.py:58: in test_context_apply_config_merge_and_override
+    ctx.apply_config({"port": 8000, "host": "localhost", "sub": {"a": 2, "b": 3}})
+    ^^^^^^^^^^^^^^^^
+E   AttributeError: 'Context' object has no attribute 'apply_config'
+____________ test_config_option_precedence_cli_env_config_default _____________
+..\..\..\generated_tasks\task_04_config_integration\tests\test_feature.py:70: in test_config_option_precedence_cli_env_config_default
+    @click.config_option()
+     ^^^^^^^^^^^^^^^^^^^
+src\click\__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: config_option
+________________ test_config_option_with_group_and_subcommands ________________
+..\..\..\generated_tasks\task_04_config_integration\tests\test_feature.py:94: in test_config_option_with_group_and_subcommands
+    @click.config_option("-c", "--config")
+     ^^^^^^^^^^^^^^^^^^^
+src\click\__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: config_option
+___________ test_config_option_missing_optional_default_vs_explicit ___________
+..\..\..\generated_tasks\task_04_config_integration\tests\test_feature.py:114: in test_config_option_missing_optional_default_vs_explicit
+    @click.config_option(default=str(missing))
+     ^^^^^^^^^^^^^^^^^^^
+src\click\__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: config_option
+- generated xml file: C:\Users\Ellur Gowrav\coding-task-factory\output\logs\task_04_config_integration\baseline_f2p.xml -
+=========================== short test summary info ===========================
+FAILED ..\..\..\generated_tasks\task_04_config_integration\tests\test_feature.py::test_load_config_json_toml_ini
+FAILED ..\..\..\generated_tasks\task_04_config_integration\tests\test_feature.py::test_load_config_errors
+FAILED ..\..\..\generated_tasks\task_04_config_integration\tests\test_feature.py::test_context_apply_config_merge_and_override
+FAILED ..\..\..\generated_tasks\task_04_config_integration\tests\test_feature.py::test_config_option_precedence_cli_env_config_default
+FAILED ..\..\..\generated_tasks\task_04_config_integration\tests\test_feature.py::test_config_option_with_group_and_subcommands
+FAILED ..\..\..\generated_tasks\task_04_config_integration\tests\test_feature.py::test_config_option_missing_optional_default_vs_explicit
+============================== 6 failed in 0.34s ==============================
+

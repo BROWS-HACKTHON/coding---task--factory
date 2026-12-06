@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="6" time="0.819" timestamp="2026-12-04T20:18:53.716566+05:30" hostname="LAPTOP-B1U8HGSV"><testcase classname="generated_tasks.task_01_lifecycle_hooks.tests.test_feature" name="test_command_hooks_execution_order_and_return_value" time="0.003" /><testcase classname="generated_tasks.task_01_lifecycle_hooks.tests.test_feature" name="test_before_hook_error_skips_body_and_after_runs_on_error" time="0.002"><failure message="AssertionError: assert ['before'] == ['before', 'e...:boom-before']&#10;  &#10;  Right contains one more item: 'error:boom-before'&#10;  Use -v to get more diff">..\..\..\generated_tasks\task_01_lifecycle_hooks\tests\test_feature.py:73: in test_before_hook_error_skips_body_and_after_runs_on_error
+    assert events == ["before", "error:boom-before"]
+E   AssertionError: assert ['before'] == ['before', 'e...:boom-before']
+E     
+E     Right contains one more item: 'error:boom-before'
+E     Use -v to get more diff</failure></testcase><testcase classname="generated_tasks.task_01_lifecycle_hooks.tests.test_feature" name="test_body_and_after_error_trigger_on_error" time="0.001"><failure message="AssertionError: assert [] == ['e1:ClickExc...e2:bad state']&#10;  &#10;  Right contains 2 more items, first extra item: 'e1:ClickException'&#10;  Use -v to get more diff">..\..\..\generated_tasks\task_01_lifecycle_hooks\tests\test_feature.py:90: in test_body_and_after_error_trigger_on_error
+    assert seen == ["e1:ClickException", "e2:bad state"]
+E   AssertionError: assert [] == ['e1:ClickExc...e2:bad state']
+E     
+E     Right contains 2 more items, first extra item: 'e1:ClickException'
+E     Use -v to get more diff</failure></testcase><testcase classname="generated_tasks.task_01_lifecycle_hooks.tests.test_feature" name="test_group_and_subcommand_hook_ordering" time="0.001" /><testcase classname="generated_tasks.task_01_lifecycle_hooks.tests.test_feature" name="test_subcommand_error_propagates_to_group_on_error" time="0.001"><failure message="AssertionError: assert [] == ['sub:kaboom', 'grp:kaboom']&#10;  &#10;  Right contains 2 more items, first extra item: 'sub:kaboom'&#10;  Use -v to get more diff">..\..\..\generated_tasks\task_01_lifecycle_hooks\tests\test_feature.py:157: in test_subcommand_error_propagates_to_group_on_error
+    assert trace == ["sub:kaboom", "grp:kaboom"]
+E   AssertionError: assert [] == ['sub:kaboom', 'grp:kaboom']
+E     
+E     Right contains 2 more items, first extra item: 'sub:kaboom'
+E     Use -v to get more diff</failure></testcase><testcase classname="generated_tasks.task_01_lifecycle_hooks.tests.test_feature" name="test_help_exit_zero_does_not_trigger_on_error" time="0.003" /></testsuite></testsuites>

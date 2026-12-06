@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="7" time="0.806" timestamp="2026-12-04T20:21:04.192450+05:30" hostname="LAPTOP-B1U8HGSV"><testcase classname="generated_tasks.task_03_option_constraints.tests.test_feature" name="test_mutually_exclusive_basic_and_default_flag" time="0.011"><failure message="assert 2 == 0&#10; +  where 2 = &lt;Result SystemExit(2)&gt;.exit_code">..\..\..\generated_tasks\task_03_option_constraints\tests\test_feature.py:24: in test_mutually_exclusive_basic_and_default_flag
+    assert r_none.exit_code == 0
+E   assert 2 == 0
+E    +  where 2 = &lt;Result SystemExit(2)&gt;.exit_code</failure></testcase><testcase classname="generated_tasks.task_03_option_constraints.tests.test_feature" name="test_mutually_exclusive_required_and_help" time="0.003"><failure message="assert 2 == 0&#10; +  where 2 = &lt;Result SystemExit(2)&gt;.exit_code">..\..\..\generated_tasks\task_03_option_constraints\tests\test_feature.py:52: in test_mutually_exclusive_required_and_help
+    assert r_ok.exit_code == 0
+E   assert 2 == 0
+E    +  where 2 = &lt;Result SystemExit(2)&gt;.exit_code</failure></testcase><testcase classname="generated_tasks.task_03_option_constraints.tests.test_feature" name="test_required_together" time="0.002"><failure message="assert 0 == 2&#10; +  where 0 = &lt;Result okay&gt;.exit_code">..\..\..\generated_tasks\task_03_option_constraints\tests\test_feature.py:68: in test_required_together
+    assert partial.exit_code == 2
+E   assert 0 == 2
+E    +  where 0 = &lt;Result okay&gt;.exit_code</failure></testcase><testcase classname="generated_tasks.task_03_option_constraints.tests.test_feature" name="test_requires_and_conflicts" time="0.001"><failure message="assert 2 == 0&#10; +  where 2 = &lt;Result SystemExit(2)&gt;.exit_code&#10; +    where &lt;Result SystemExit(2)&gt; = invoke(&lt;Command serve&gt;, [])&#10; +      where invoke = &lt;click.testing.CliRunner object at 0x0000026B425F2190&gt;.invoke">..\..\..\generated_tasks\task_03_option_constraints\tests\test_feature.py:82: in test_requires_and_conflicts
+    assert runner.invoke(serve, []).exit_code == 0
+E   assert 2 == 0
+E    +  where 2 = &lt;Result SystemExit(2)&gt;.exit_code
+E    +    where &lt;Result SystemExit(2)&gt; = invoke(&lt;Command serve&gt;, [])
+E    +      where invoke = &lt;click.testing.CliRunner object at 0x0000026B425F2190&gt;.invoke</failure></testcase><testcase classname="generated_tasks.task_03_option_constraints.tests.test_feature" name="test_envvar_and_default_map_sources_count_as_provided" time="0.001" /><testcase classname="generated_tasks.task_03_option_constraints.tests.test_feature" name="test_custom_error_message_and_group_constraints" time="0.001" /><testcase classname="generated_tasks.task_03_option_constraints.tests.test_feature" name="test_invalid_constraint_definitions_and_resilient_parsing" time="0.001" /></testsuite></testsuites>

@@ -1,0 +1,21 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\Ellur Gowrav\coding-task-factory
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.9
+collected 9 items
+
+..\..\..\generated_tasks\task_05_command_aliases\tests\test_feature.py . [ 11%]
+....F...                                                                 [100%]
+
+================================== FAILURES ===================================
+_______________________ test_alias_collision_detection ________________________
+..\..\..\generated_tasks\task_05_command_aliases\tests\test_feature.py:92: in test_alias_collision_detection
+    with pytest.raises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+- generated xml file: C:\Users\Ellur Gowrav\coding-task-factory\output\logs\task_05_command_aliases\mutant_f2p.xml -
+=========================== short test summary info ===========================
+FAILED ..\..\..\generated_tasks\task_05_command_aliases\tests\test_feature.py::test_alias_collision_detection
+========================= 1 failed, 8 passed in 0.93s =========================
+

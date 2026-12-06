@@ -1,0 +1,7 @@
+[
+  "tests/test_termui.py",
+  "tests/test_utils/test_prompt.py",
+  "tests/test_utils/test_confirm.py",
+  "tests/test_options.py",
+  "tests/test_imports.py"
+]

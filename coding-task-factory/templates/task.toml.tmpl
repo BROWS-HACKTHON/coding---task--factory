@@ -1,0 +1,26 @@
+schema_version = "{{ schema_version }}"
+
+[metadata]
+task_id = "{{ task_id }}"
+feature_id = "{{ feature_id }}"
+title = "{{ title }}"
+author_name = "Innodata AI Hackathon - Coding Task Factory"
+difficulty = "{{ difficulty }}"
+category = "software_engineering"
+repository_url = "{{ repository_url }}"
+base_commit = "{{ base_commit }}"
+license = "{{ license }}"
+tags = {{ tags_toml }}
+
+[verifier]
+timeout_sec = {{ verifier_timeout_sec }}
+
+[agent]
+timeout_sec = {{ agent_timeout_sec }}
+
+[environment]
+build_timeout_sec = {{ build_timeout_sec }}
+cpus = {{ cpus }}
+memory_mb = {{ memory_mb }}
+storage_mb = {{ storage_mb }}
+network_mode = "{{ network_mode }}"

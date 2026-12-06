@@ -1,0 +1,8 @@
+[
+  "tests/test_feature.py::test_load_config_json_toml_ini",
+  "tests/test_feature.py::test_load_config_errors",
+  "tests/test_feature.py::test_context_apply_config_merge_and_override",
+  "tests/test_feature.py::test_config_option_precedence_cli_env_config_default",
+  "tests/test_feature.py::test_config_option_with_group_and_subcommands",
+  "tests/test_feature.py::test_config_option_missing_optional_default_vs_explicit"
+]

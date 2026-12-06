@@ -1,0 +1,27 @@
+  1/1 Mean: 1.000 ---------------------------------------- 0:00:13 0:00:00
+adhoc • oracle
+┌────────┬────────────┬───────┐
+│ Trials │ Exceptions │  Mean │
+├────────┼────────────┼───────┤
+│      1 │          0 │ 1.000 │
+└────────┴────────────┴───────┘
+
+┌────────┬───────┐
+│ Reward │ Count │
+├────────┼───────┤
+│ 1.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 13s
+Results written to C:\Users\Ellur 
+Gowrav\coding-task-factory\output\harbor_trials\task_05_command_aliases\oracle\
+2026-12-04__20-23-30\result.json
+Inspect results by running `harbor view C:\Users\Ellur 
+Gowrav\coding-task-factory\output\harbor_trials\task_05_command_aliases\oracle`
+Share results by running `harbor upload C:\Users\Ellur 
+Gowrav\coding-task-factory\output\harbor_trials\task_05_command_aliases\oracle\
+2026-12-04__20-23-30`
+
+
+--- STDERR ---

@@ -1,0 +1,39 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\Ellur Gowrav\coding-task-factory
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.9
+collected 6 items
+
+..\..\..\generated_tasks\task_01_lifecycle_hooks\tests\test_feature.py . [ 16%]
+FF.F.                                                                    [100%]
+
+================================== FAILURES ===================================
+__________ test_before_hook_error_skips_body_and_after_runs_on_error __________
+..\..\..\generated_tasks\task_01_lifecycle_hooks\tests\test_feature.py:73: in test_before_hook_error_skips_body_and_after_runs_on_error
+    assert events == ["before", "error:boom-before"]
+E   AssertionError: assert ['before'] == ['before', 'e...:boom-before']
+E     
+E     Right contains one more item: 'error:boom-before'
+E     Use -v to get more diff
+_________________ test_body_and_after_error_trigger_on_error __________________
+..\..\..\generated_tasks\task_01_lifecycle_hooks\tests\test_feature.py:90: in test_body_and_after_error_trigger_on_error
+    assert seen == ["e1:ClickException", "e2:bad state"]
+E   AssertionError: assert [] == ['e1:ClickExc...e2:bad state']
+E     
+E     Right contains 2 more items, first extra item: 'e1:ClickException'
+E     Use -v to get more diff
+_____________ test_subcommand_error_propagates_to_group_on_error ______________
+..\..\..\generated_tasks\task_01_lifecycle_hooks\tests\test_feature.py:157: in test_subcommand_error_propagates_to_group_on_error
+    assert trace == ["sub:kaboom", "grp:kaboom"]
+E   AssertionError: assert [] == ['sub:kaboom', 'grp:kaboom']
+E     
+E     Right contains 2 more items, first extra item: 'sub:kaboom'
+E     Use -v to get more diff
+- generated xml file: C:\Users\Ellur Gowrav\coding-task-factory\output\logs\task_01_lifecycle_hooks\mutant_f2p.xml -
+=========================== short test summary info ===========================
+FAILED ..\..\..\generated_tasks\task_01_lifecycle_hooks\tests\test_feature.py::test_before_hook_error_skips_body_and_after_runs_on_error
+FAILED ..\..\..\generated_tasks\task_01_lifecycle_hooks\tests\test_feature.py::test_body_and_after_error_trigger_on_error
+FAILED ..\..\..\generated_tasks\task_01_lifecycle_hooks\tests\test_feature.py::test_subcommand_error_propagates_to_group_on_error
+========================= 3 failed, 3 passed in 0.93s =========================
+

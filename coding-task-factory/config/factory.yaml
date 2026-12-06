@@ -1,0 +1,40 @@
+repository:
+  local_path: "C:/Users/Ellur Gowrav/click"
+  remote_url: "https://github.com/pallets/click"
+  base_commit: "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+  branch: "hackathon-task-factory"
+  license: "BSD-3-Clause"
+
+pipeline:
+  target_task_count: 5
+  seed: 42
+  mode: "deterministic" # "deterministic" (offline) or "hybrid" (optional LLM)
+  llm_provider: null
+  worktree_base: "output/worktrees"
+  generated_tasks_dir: "generated_tasks"
+  output_dir: "output"
+
+docker:
+  base_image: "python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7"
+  pytest_version: "9.2.0"
+  flit_core_version: "3.12.0"
+  cpus: 2
+  memory_mb: 4096
+  storage_mb: 10240
+  network_mode: "public"
+
+harbor:
+  schema_version: "1.4"
+  verifier_timeout_sec: 300.0
+  agent_timeout_sec: 1200.0
+  build_timeout_sec: 900.0
+  harbor_bin: "harbor"
+
+scoring_weights:
+  feature_distinctness: 0.22
+  implementation_feasibility: 0.16
+  user_value: 0.16
+  testability: 0.16
+  repository_fit: 0.14
+  novelty_evidence: 0.10
+  regression_safety: 0.06

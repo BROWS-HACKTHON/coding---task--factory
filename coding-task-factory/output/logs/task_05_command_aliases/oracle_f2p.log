@@ -1,0 +1,13 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\Ellur Gowrav\coding-task-factory
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.9
+collected 9 items
+
+..\..\..\generated_tasks\task_05_command_aliases\tests\test_feature.py . [ 11%]
+........                                                                 [100%]
+
+- generated xml file: C:\Users\Ellur Gowrav\coding-task-factory\output\logs\task_05_command_aliases\oracle_f2p.xml -
+============================== 9 passed in 0.42s ==============================
+

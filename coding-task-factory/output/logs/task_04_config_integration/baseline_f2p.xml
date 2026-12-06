@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="6" skipped="0" tests="6" time="0.284" timestamp="2026-12-04T20:21:54.025126+05:30" hostname="LAPTOP-B1U8HGSV"><testcase classname="generated_tasks.task_04_config_integration.tests.test_feature" name="test_load_config_json_toml_ini" time="0.012"><failure message="AttributeError: load_config">..\..\..\generated_tasks\task_04_config_integration\tests\test_feature.py:17: in test_load_config_json_toml_ini
+    assert click.load_config(jfile) == {"host": "127.0.0.1", "tool": {"app": {"port": 9000}}}
+           ^^^^^^^^^^^^^^^^^
+src\click\__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: load_config</failure></testcase><testcase classname="generated_tasks.task_04_config_integration.tests.test_feature" name="test_load_config_errors" time="0.002"><failure message="AttributeError: load_config">..\..\..\generated_tasks\task_04_config_integration\tests\test_feature.py:32: in test_load_config_errors
+    click.load_config(tmp_path / "missing.json")
+    ^^^^^^^^^^^^^^^^^
+src\click\__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: load_config</failure></testcase><testcase classname="generated_tasks.task_04_config_integration.tests.test_feature" name="test_context_apply_config_merge_and_override" time="0.000"><failure message="AttributeError: 'Context' object has no attribute 'apply_config'">..\..\..\generated_tasks\task_04_config_integration\tests\test_feature.py:58: in test_context_apply_config_merge_and_override
+    ctx.apply_config({"port": 8000, "host": "localhost", "sub": {"a": 2, "b": 3}})
+    ^^^^^^^^^^^^^^^^
+E   AttributeError: 'Context' object has no attribute 'apply_config'</failure></testcase><testcase classname="generated_tasks.task_04_config_integration.tests.test_feature" name="test_config_option_precedence_cli_env_config_default" time="0.004"><failure message="AttributeError: config_option">..\..\..\generated_tasks\task_04_config_integration\tests\test_feature.py:70: in test_config_option_precedence_cli_env_config_default
+    @click.config_option()
+     ^^^^^^^^^^^^^^^^^^^
+src\click\__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: config_option</failure></testcase><testcase classname="generated_tasks.task_04_config_integration.tests.test_feature" name="test_config_option_with_group_and_subcommands" time="0.002"><failure message="AttributeError: config_option">..\..\..\generated_tasks\task_04_config_integration\tests\test_feature.py:94: in test_config_option_with_group_and_subcommands
+    @click.config_option("-c", "--config")
+     ^^^^^^^^^^^^^^^^^^^
+src\click\__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: config_option</failure></testcase><testcase classname="generated_tasks.task_04_config_integration.tests.test_feature" name="test_config_option_missing_optional_default_vs_explicit" time="0.002"><failure message="AttributeError: config_option">..\..\..\generated_tasks\task_04_config_integration\tests\test_feature.py:114: in test_config_option_missing_optional_default_vs_explicit
+    @click.config_option(default=str(missing))
+     ^^^^^^^^^^^^^^^^^^^
+src\click\__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: config_option</failure></testcase></testsuite></testsuites>

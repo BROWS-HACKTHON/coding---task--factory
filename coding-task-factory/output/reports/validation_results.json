@@ -1,0 +1,407 @@
+[
+  {
+    "task_id": "task_01_lifecycle_hooks",
+    "structure_valid": true,
+    "harbor_lint_clean": true,
+    "lint_findings": [
+      "shared-verifier: Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides."
+    ],
+    "regression": {
+      "task_id": "task_01_lifecycle_hooks",
+      "baseline_p2p_passed": 297,
+      "baseline_p2p_failed": 0,
+      "baseline_f2p_passed": 0,
+      "baseline_f2p_failed": 6,
+      "patch_applied_cleanly": true,
+      "oracle_f2p_passed": 6,
+      "oracle_f2p_failed": 0,
+      "oracle_p2p_passed": 297,
+      "oracle_p2p_failed": 0,
+      "full_suite_passed": 2350,
+      "full_suite_failed": 0,
+      "mutation_caught": true,
+      "mutation_details": "Disabled on_error hook invocation inside Command._run_with_hooks. (passed=3, failed=3)",
+      "exclusions": [
+        "Stress tests excluded by repository pyproject.toml addopts (-m 'not stress')."
+      ],
+      "passed": true,
+      "error": null
+    },
+    "harbor_nop": {
+      "task_id": "task_01_lifecycle_hooks",
+      "agent": "nop",
+      "command": [
+        "harbor",
+        "run",
+        "-p",
+        "C:\\Users\\Ellur Gowrav\\coding-task-factory\\generated_tasks\\task_01_lifecycle_hooks",
+        "-a",
+        "nop",
+        "-k",
+        "1",
+        "-o",
+        "C:\\Users\\Ellur Gowrav\\coding-task-factory\\output\\harbor_trials\\task_01_lifecycle_hooks\\nop",
+        "--no-delete",
+        "-y"
+      ],
+      "return_code": 0,
+      "reward": 0.0,
+      "status": "passed",
+      "duration_sec": 21.01,
+      "output_dir": "C:\\Users\\Ellur Gowrav\\coding-task-factory\\output\\harbor_trials\\task_01_lifecycle_hooks\\nop",
+      "trial_dir": "C:\\Users\\Ellur Gowrav\\coding-task-factory\\output\\harbor_trials\\task_01_lifecycle_hooks\\nop\\2026-12-04__20-18-56\\task_01_lifecycle_hooks__hgTo2Wv",
+      "error": null
+    },
+    "harbor_oracle": {
+      "task_id": "task_01_lifecycle_hooks",
+      "agent": "oracle",
+      "command": [
+        "harbor",
+        "run",
+        "-p",
+        "C:\\Users\\Ellur Gowrav\\coding-task-factory\\generated_tasks\\task_01_lifecycle_hooks",
+        "-a",
+        "oracle",
+        "-k",
+        "1",
+        "-o",
+        "C:\\Users\\Ellur Gowrav\\coding-task-factory\\output\\harbor_trials\\task_01_lifecycle_hooks\\oracle",
+        "--no-delete",
+        "-y"
+      ],
+      "return_code": 0,
+      "reward": 1.0,
+      "status": "passed",
+      "duration_sec": 22.38,
+      "output_dir": "C:\\Users\\Ellur Gowrav\\coding-task-factory\\output\\harbor_trials\\task_01_lifecycle_hooks\\oracle",
+      "trial_dir": "C:\\Users\\Ellur Gowrav\\coding-task-factory\\output\\harbor_trials\\task_01_lifecycle_hooks\\oracle\\2026-12-04__20-19-17\\task_01_lifecycle_hooks__6ebgpBE",
+      "error": null
+    },
+    "overall_valid": true,
+    "notes": []
+  },
+  {
+    "task_id": "task_02_retry_prompts",
+    "structure_valid": true,
+    "harbor_lint_clean": true,
+    "lint_findings": [
+      "shared-verifier: Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides."
+    ],
+    "regression": {
+      "task_id": "task_02_retry_prompts",
+      "baseline_p2p_passed": 941,
+      "baseline_p2p_failed": 0,
+      "baseline_f2p_passed": 0,
+      "baseline_f2p_failed": 8,
+      "patch_applied_cleanly": true,
+      "oracle_f2p_passed": 8,
+      "oracle_f2p_failed": 0,
+      "oracle_p2p_passed": 941,
+      "oracle_p2p_failed": 0,
+      "full_suite_passed": 2350,
+      "full_suite_failed": 0,
+      "mutation_caught": true,
+      "mutation_details": "Introduced off-by-one retry limit check (failures >= max_retries). (passed=6, failed=2)",
+      "exclusions": [
+        "Stress tests excluded by repository pyproject.toml addopts (-m 'not stress')."
+      ],
+      "passed": true,
+      "error": null
+    },
+    "harbor_nop": {
+      "task_id": "task_02_retry_prompts",
+      "agent": "nop",
+      "command": [
+        "harbor",
+        "run",
+        "-p",
+        "C:\\Users\\Ellur Gowrav\\coding-task-factory\\generated_tasks\\task_02_retry_prompts",
+        "-a",
+        "nop",
+        "-k",
+        "1",
+        "-o",
+        "C:\\Users\\Ellur Gowrav\\coding-task-factory\\output\\harbor_trials\\task_02_retry_prompts\\nop",
+        "--no-delete",
+        "-y"
+      ],
+      "return_code": 0,
+      "reward": 0.0,
+      "status": "passed",
+      "duration_sec": 20.88,
+      "output_dir": "C:\\Users\\Ellur Gowrav\\coding-task-factory\\output\\harbor_trials\\task_02_retry_prompts\\nop",
+      "trial_dir": "C:\\Users\\Ellur Gowrav\\coding-task-factory\\output\\harbor_trials\\task_02_retry_prompts\\nop\\2026-12-04__20-20-01\\task_02_retry_prompts__mDsjGFQ",
+      "error": null
+    },
+    "harbor_oracle": {
+      "task_id": "task_02_retry_prompts",
+      "agent": "oracle",
+      "command": [
+        "harbor",
+        "run",
+        "-p",
+        "C:\\Users\\Ellur Gowrav\\coding-task-factory\\generated_tasks\\task_02_retry_prompts",
+        "-a",
+        "oracle",
+        "-k",
+        "1",
+        "-o",
+        "C:\\Users\\Ellur Gowrav\\coding-task-factory\\output\\harbor_trials\\task_02_retry_prompts\\oracle",
+        "--no-delete",
+        "-y"
+      ],
+      "return_code": 0,
+      "reward": 1.0,
+      "status": "passed",
+      "duration_sec": 21.68,
+      "output_dir": "C:\\Users\\Ellur Gowrav\\coding-task-factory\\output\\harbor_trials\\task_02_retry_prompts\\oracle",
+      "trial_dir": "C:\\Users\\Ellur Gowrav\\coding-task-factory\\output\\harbor_trials\\task_02_retry_prompts\\oracle\\2026-12-04__20-20-21\\task_02_retry_prompts__KADhEM3",
+      "error": null
+    },
+    "overall_valid": true,
+    "notes": []
+  },
+  {
+    "task_id": "task_03_option_constraints",
+    "structure_valid": true,
+    "harbor_lint_clean": true,
+    "lint_findings": [
+      "shared-verifier: Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides."
+    ],
+    "regression": {
+      "task_id": "task_03_option_constraints",
+      "baseline_p2p_passed": 900,
+      "baseline_p2p_failed": 0,
+      "baseline_f2p_passed": 0,
+      "baseline_f2p_failed": 7,
+      "patch_applied_cleanly": true,
+      "oracle_f2p_passed": 7,
+      "oracle_f2p_failed": 0,
+      "oracle_p2p_passed": 900,
+      "oracle_p2p_failed": 0,
+      "full_suite_passed": 2350,
+      "full_suite_failed": 0,
+      "mutation_caught": true,
+      "mutation_details": "Treated ParameterSource.DEFAULT as user-provided in OptionConstraint._is_provided. (passed=3, failed=4)",
+      "exclusions": [
+        "Stress tests excluded by repository pyproject.toml addopts (-m 'not stress')."
+      ],
+      "passed": true,
+      "error": null
+    },
+    "harbor_nop": {
+      "task_id": "task_03_option_constraints",
+      "agent": "nop",
+      "command": [
+        "harbor",
+        "run",
+        "-p",
+        "C:\\Users\\Ellur Gowrav\\coding-task-factory\\generated_tasks\\task_03_option_constraints",
+        "-a",
+        "nop",
+        "-k",
+        "1",
+        "-o",
+        "C:\\Users\\Ellur Gowrav\\coding-task-factory\\output\\harbor_trials\\task_03_option_constraints\\nop",
+        "--no-delete",
+        "-y"
+      ],
+      "return_code": 0,
+      "reward": 0.0,
+      "status": "passed",
+      "duration_sec": 21.33,
+      "output_dir": "C:\\Users\\Ellur Gowrav\\coding-task-factory\\output\\harbor_trials\\task_03_option_constraints\\nop",
+      "trial_dir": "C:\\Users\\Ellur Gowrav\\coding-task-factory\\output\\harbor_trials\\task_03_option_constraints\\nop\\2026-12-04__20-21-06\\task_03_option_constraints__9tsqaRa",
+      "error": null
+    },
+    "harbor_oracle": {
+      "task_id": "task_03_option_constraints",
+      "agent": "oracle",
+      "command": [
+        "harbor",
+        "run",
+        "-p",
+        "C:\\Users\\Ellur Gowrav\\coding-task-factory\\generated_tasks\\task_03_option_constraints",
+        "-a",
+        "oracle",
+        "-k",
+        "1",
+        "-o",
+        "C:\\Users\\Ellur Gowrav\\coding-task-factory\\output\\harbor_trials\\task_03_option_constraints\\oracle",
+        "--no-delete",
+        "-y"
+      ],
+      "return_code": 0,
+      "reward": 1.0,
+      "status": "passed",
+      "duration_sec": 21.95,
+      "output_dir": "C:\\Users\\Ellur Gowrav\\coding-task-factory\\output\\harbor_trials\\task_03_option_constraints\\oracle",
+      "trial_dir": "C:\\Users\\Ellur Gowrav\\coding-task-factory\\output\\harbor_trials\\task_03_option_constraints\\oracle\\2026-12-04__20-21-27\\task_03_option_constraints__i7qwmLn",
+      "error": null
+    },
+    "overall_valid": true,
+    "notes": []
+  },
+  {
+    "task_id": "task_04_config_integration",
+    "structure_valid": true,
+    "harbor_lint_clean": true,
+    "lint_findings": [
+      "shared-verifier: Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides."
+    ],
+    "regression": {
+      "task_id": "task_04_config_integration",
+      "baseline_p2p_passed": 753,
+      "baseline_p2p_failed": 0,
+      "baseline_f2p_passed": 0,
+      "baseline_f2p_failed": 6,
+      "patch_applied_cleanly": true,
+      "oracle_f2p_passed": 6,
+      "oracle_f2p_failed": 0,
+      "oracle_p2p_passed": 753,
+      "oracle_p2p_failed": 0,
+      "full_suite_passed": 2350,
+      "full_suite_failed": 0,
+      "mutation_caught": true,
+      "mutation_details": "Forced Context.apply_config to overwrite existing default_map keys even when override=False. (passed=5, failed=1)",
+      "exclusions": [
+        "Stress tests excluded by repository pyproject.toml addopts (-m 'not stress')."
+      ],
+      "passed": true,
+      "error": null
+    },
+    "harbor_nop": {
+      "task_id": "task_04_config_integration",
+      "agent": "nop",
+      "command": [
+        "harbor",
+        "run",
+        "-p",
+        "C:\\Users\\Ellur Gowrav\\coding-task-factory\\generated_tasks\\task_04_config_integration",
+        "-a",
+        "nop",
+        "-k",
+        "1",
+        "-o",
+        "C:\\Users\\Ellur Gowrav\\coding-task-factory\\output\\harbor_trials\\task_04_config_integration\\nop",
+        "--no-delete",
+        "-y"
+      ],
+      "return_code": 0,
+      "reward": 0.0,
+      "status": "passed",
+      "duration_sec": 19.45,
+      "output_dir": "C:\\Users\\Ellur Gowrav\\coding-task-factory\\output\\harbor_trials\\task_04_config_integration\\nop",
+      "trial_dir": "C:\\Users\\Ellur Gowrav\\coding-task-factory\\output\\harbor_trials\\task_04_config_integration\\nop\\2026-12-04__20-22-11\\task_04_config_integration__iEpNnnw",
+      "error": null
+    },
+    "harbor_oracle": {
+      "task_id": "task_04_config_integration",
+      "agent": "oracle",
+      "command": [
+        "harbor",
+        "run",
+        "-p",
+        "C:\\Users\\Ellur Gowrav\\coding-task-factory\\generated_tasks\\task_04_config_integration",
+        "-a",
+        "oracle",
+        "-k",
+        "1",
+        "-o",
+        "C:\\Users\\Ellur Gowrav\\coding-task-factory\\output\\harbor_trials\\task_04_config_integration\\oracle",
+        "--no-delete",
+        "-y"
+      ],
+      "return_code": 0,
+      "reward": 1.0,
+      "status": "passed",
+      "duration_sec": 22.34,
+      "output_dir": "C:\\Users\\Ellur Gowrav\\coding-task-factory\\output\\harbor_trials\\task_04_config_integration\\oracle",
+      "trial_dir": "C:\\Users\\Ellur Gowrav\\coding-task-factory\\output\\harbor_trials\\task_04_config_integration\\oracle\\2026-12-04__20-22-30\\task_04_config_integration__Db5HiQm",
+      "error": null
+    },
+    "overall_valid": true,
+    "notes": []
+  },
+  {
+    "task_id": "task_05_command_aliases",
+    "structure_valid": true,
+    "harbor_lint_clean": true,
+    "lint_findings": [
+      "shared-verifier: Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides."
+    ],
+    "regression": {
+      "task_id": "task_05_command_aliases",
+      "baseline_p2p_passed": 241,
+      "baseline_p2p_failed": 0,
+      "baseline_f2p_passed": 0,
+      "baseline_f2p_failed": 9,
+      "patch_applied_cleanly": true,
+      "oracle_f2p_passed": 9,
+      "oracle_f2p_failed": 0,
+      "oracle_p2p_passed": 241,
+      "oracle_p2p_failed": 0,
+      "full_suite_passed": 2350,
+      "full_suite_failed": 0,
+      "mutation_caught": true,
+      "mutation_details": "Disabled alias collision check in Group._register_command_aliases. (passed=8, failed=1)",
+      "exclusions": [
+        "Stress tests excluded by repository pyproject.toml addopts (-m 'not stress')."
+      ],
+      "passed": true,
+      "error": null
+    },
+    "harbor_nop": {
+      "task_id": "task_05_command_aliases",
+      "agent": "nop",
+      "command": [
+        "harbor",
+        "run",
+        "-p",
+        "C:\\Users\\Ellur Gowrav\\coding-task-factory\\generated_tasks\\task_05_command_aliases",
+        "-a",
+        "nop",
+        "-k",
+        "1",
+        "-o",
+        "C:\\Users\\Ellur Gowrav\\coding-task-factory\\output\\harbor_trials\\task_05_command_aliases\\nop",
+        "--no-delete",
+        "-y"
+      ],
+      "return_code": 0,
+      "reward": 0.0,
+      "status": "passed",
+      "duration_sec": 18.6,
+      "output_dir": "C:\\Users\\Ellur Gowrav\\coding-task-factory\\output\\harbor_trials\\task_05_command_aliases\\nop",
+      "trial_dir": "C:\\Users\\Ellur Gowrav\\coding-task-factory\\output\\harbor_trials\\task_05_command_aliases\\nop\\2026-12-04__20-23-11\\task_05_command_aliases__QzUsrB7",
+      "error": null
+    },
+    "harbor_oracle": {
+      "task_id": "task_05_command_aliases",
+      "agent": "oracle",
+      "command": [
+        "harbor",
+        "run",
+        "-p",
+        "C:\\Users\\Ellur Gowrav\\coding-task-factory\\generated_tasks\\task_05_command_aliases",
+        "-a",
+        "oracle",
+        "-k",
+        "1",
+        "-o",
+        "C:\\Users\\Ellur Gowrav\\coding-task-factory\\output\\harbor_trials\\task_05_command_aliases\\oracle",
+        "--no-delete",
+        "-y"
+      ],
+      "return_code": 0,
+      "reward": 1.0,
+      "status": "passed",
+      "duration_sec": 20.56,
+      "output_dir": "C:\\Users\\Ellur Gowrav\\coding-task-factory\\output\\harbor_trials\\task_05_command_aliases\\oracle",
+      "trial_dir": "C:\\Users\\Ellur Gowrav\\coding-task-factory\\output\\harbor_trials\\task_05_command_aliases\\oracle\\2026-12-04__20-23-30\\task_05_command_aliases__j3fTdAw",
+      "error": null
+    },
+    "overall_valid": true,
+    "notes": []
+  }
+]

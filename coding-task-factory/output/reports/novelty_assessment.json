@@ -1,0 +1,539 @@
+[
+  {
+    "feature_id": "feat-command-aliases",
+    "passed": true,
+    "status": "novel",
+    "rejection_reasons": [],
+    "api_symbol_hits": [
+      "add_command",
+      "format_commands",
+      "get_command",
+      "resolve_command",
+      "shell_complete"
+    ],
+    "evidence_hits": [
+      {
+        "file": "src/click/core.py",
+        "line": 76,
+        "snippet": "command = multi.get_command(ctx, name)",
+        "category": "source"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 1416,
+        "snippet": "def shell_complete(self, ctx: Context, incomplete: str) -> list[CompletionItem]:",
+        "category": "source"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 1646,
+        "snippet": "from .shell_completion import shell_complete",
+        "category": "source"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 1648,
+        "snippet": "rv = shell_complete(self, ctx_args, prog_name, complete_var, instruction)",
+        "category": "source"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 1790,
+        "snippet": "command = self.get_command(ctx, name)",
+        "category": "source"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 1803,
+        "snippet": "def add_command(self, cmd: Command, name: str | None = None) -> None:",
+        "category": "source"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 1827,
+        "snippet": "calling :meth:`add_command`.",
+        "category": "source"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 1854,
+        "snippet": "self.add_command(cmd)",
+        "category": "source"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 1876,
+        "snippet": "calling :meth:`add_command`.",
+        "category": "source"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 1906,
+        "snippet": "self.add_command(cmd)",
+        "category": "source"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 1959,
+        "snippet": "def get_command(self, ctx: Context, cmd_name: str) -> Command | None:",
+        "category": "source"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 1976,
+        "snippet": "self.format_commands(ctx, formatter)",
+        "category": "source"
+      }
+    ],
+    "similarity_to_accepted": {},
+    "uncertainty_note": "Verified locally against pinned commit cf19179e8e2f via AST symbol inspection, docs, examples, tests, and CHANGES.md. Upstream PRs or external ecosystem plugins beyond this commit are not exhaustively verifiable offline."
+  },
+  {
+    "feature_id": "feat-aliased-group-prefix",
+    "passed": true,
+    "status": "novel",
+    "rejection_reasons": [],
+    "api_symbol_hits": [
+      "get_command",
+      "resolve_command"
+    ],
+    "evidence_hits": [
+      {
+        "file": "src/click/core.py",
+        "line": 76,
+        "snippet": "command = multi.get_command(ctx, name)",
+        "category": "source"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 1790,
+        "snippet": "command = self.get_command(ctx, name)",
+        "category": "source"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 1959,
+        "snippet": "def get_command(self, ctx: Context, cmd_name: str) -> Command | None:",
+        "category": "source"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 1984,
+        "snippet": "cmd = self.get_command(ctx, subcommand)",
+        "category": "source"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 2048,
+        "snippet": "cmd_name, cmd, args = self.resolve_command(ctx, args)",
+        "category": "source"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 2070,
+        "snippet": "cmd_name, cmd, args = self.resolve_command(ctx, args)",
+        "category": "source"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 2088,
+        "snippet": "def resolve_command(",
+        "category": "source"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 2094,
+        "snippet": "cmd = self.get_command(ctx, cmd_name)",
+        "category": "source"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 2100,
+        "snippet": "cmd = self.get_command(ctx, cmd_name)",
+        "category": "source"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 2173,
+        "snippet": "def get_command(self, ctx: Context, cmd_name: str) -> Command | None:",
+        "category": "source"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 2174,
+        "snippet": "rv = super().get_command(ctx, cmd_name)",
+        "category": "source"
+      },
+      {
+        "file": "src/click/core.py",
+        "line": 2180,
+        "snippet": "rv = source.get_command(ctx, cmd_name)",
+        "category": "source"
+      }
+    ],
+    "similarity_to_accepted": {
+      "feat-command-aliases": 0.145
+    },
+    "uncertainty_note": "Verified locally against pinned commit cf19179e8e2f via AST symbol inspection, docs, examples, tests, and CHANGES.md. Upstream PRs or external ecosystem plugins beyond this commit are not exhaustively verifiable offline."
+  },
+  {
+    "feature_id": "feat-option-constraints",
+    "passed": true,
+    "status": "novel",
+    "rejection_reasons": [],
+    "api_symbol_hits": [],
+    "evidence_hits": [
+      {
+        "file": "src/click/_compat.py",
+        "line": 26,
+        "snippet": "force_readable: bool = False,",
+        "category": "source"
+      },
+      {
+        "file": "src/click/_compat.py",
+        "line": 27,
+        "snippet": "force_writable: bool = False,",
+        "category": "source"
+      },
+      {
+        "file": "src/click/_compat.py",
+        "line": 48,
+        "snippet": "return False",
+        "category": "source"
+      },
+      {
+        "file": "src/click/_compat.py",
+        "line": 65,
+        "snippet": "force_readable: bool = False,",
+        "category": "source"
+      },
+      {
+        "file": "src/click/_compat.py",
+        "line": 66,
+        "snippet": "force_writable: bool = False,",
+        "category": "source"
+      },
+      {
+        "file": "src/click/_compat.py",
+        "line": 98,
+        "snippet": "force_readable: bool = False,",
+        "category": "source"
+      },
+      {
+        "file": "src/click/_compat.py",
+        "line": 99,
+        "snippet": "force_writable: bool = False,",
+        "category": "source"
+      },
+      {
+        "file": "src/click/_compat.py",
+        "line": 125,
+        "snippet": "return False",
+        "category": "source"
+      },
+      {
+        "file": "src/click/_compat.py",
+        "line": 140,
+        "snippet": "return False",
+        "category": "source"
+      },
+      {
+        "file": "src/click/_compat.py",
+        "line": 150,
+        "snippet": "return False",
+        "category": "source"
+      },
+      {
+        "file": "src/click/_compat.py",
+        "line": 154,
+        "snippet": "def _is_binary_reader(stream: t.IO[t.Any], default: bool = False) -> bool:",
+        "category": "source"
+      },
+      {
+        "file": "src/click/_compat.py",
+        "line": 163,
+        "snippet": "def _is_binary_writer(stream: t.IO[t.Any], default: bool = False) -> bool:",
+        "category": "source"
+      }
+    ],
+    "similarity_to_accepted": {
+      "feat-command-aliases": 0.055,
+      "feat-aliased-group-prefix": 0.013
+    },
+    "uncertainty_note": "Verified locally against pinned commit cf19179e8e2f via AST symbol inspection, docs, examples, tests, and CHANGES.md. Upstream PRs or external ecosystem plugins beyond this commit are not exhaustively verifiable offline."
+  },
+  {
+    "feature_id": "feat-retry-prompts",
+    "passed": true,
+    "status": "novel",
+    "rejection_reasons": [],
+    "api_symbol_hits": [],
+    "evidence_hits": [],
+    "similarity_to_accepted": {
+      "feat-command-aliases": 0.041,
+      "feat-aliased-group-prefix": 0.0,
+      "feat-option-constraints": 0.057
+    },
+    "uncertainty_note": "Verified locally against pinned commit cf19179e8e2f via AST symbol inspection, docs, examples, tests, and CHANGES.md. Upstream PRs or external ecosystem plugins beyond this commit are not exhaustively verifiable offline."
+  },
+  {
+    "feature_id": "feat-fix-prompt-ansi",
+    "passed": false,
+    "status": "rejected_bug_fix",
+    "rejection_reasons": [
+      "Proposal is framed as a bug fix rather than a new feature or behavior extension."
+    ],
+    "api_symbol_hits": [],
+    "evidence_hits": [
+      {
+        "file": "src/click/_compat.py",
+        "line": 87,
+        "snippet": "traditionally implement.  As such, this fix-up code is necessary in",
+        "category": "source"
+      },
+      {
+        "file": "src/click/_compat.py",
+        "line": 509,
+        "snippet": "# ._termui_impl._PagerWriter handles stripping ansi itself,",
+        "category": "source"
+      },
+      {
+        "file": "src/click/_winconsole.py",
+        "line": 3,
+        "snippet": "# the discussion to issue1602 in the Python bug tracker.",
+        "category": "source"
+      },
+      {
+        "file": "src/click/shell_completion.py",
+        "line": 474,
+        "snippet": "# fix than this method.)",
+        "category": "source"
+      },
+      {
+        "file": "src/click/shell_completion.py",
+        "line": 503,
+        "snippet": "fix completion errors with multi-line help strings.",
+        "category": "source"
+      },
+      {
+        "file": "src/click/termui.py",
+        "line": 242,
+        "snippet": "# A doc bug has been filed at https://bugs.python.org/issue24711",
+        "category": "source"
+      },
+      {
+        "file": "src/click/termui.py",
+        "line": 697,
+        "snippet": ":param text: the string to style with ansi codes.",
+        "category": "source"
+      },
+      {
+        "file": "docs/faqs.md",
+        "line": 25,
+        "snippet": "This is not a bug in Click. The decorator replaced the function with a {class}`Command` object. Calling that object runs the Click pipeline, and its argument is",
+        "category": "docs"
+      },
+      {
+        "file": "docs/faqs.md",
+        "line": 92,
+        "snippet": "This is not a bug in Click. When `<stdout>` is a console, Click relies on the Windows console API, which supports full Unicode rendering. But when `<stdout>` is",
+        "category": "docs"
+      },
+      {
+        "file": "docs/faqs.md",
+        "line": 104,
+        "snippet": "This is not a bug for Click to fix, but a system configuration. It will naturally go away with UTF-8 mode becoming the default in Python 3.15 (see [PEP 686](htt",
+        "category": "docs"
+      },
+      {
+        "file": "docs/faqs.md",
+        "line": 108,
+        "snippet": "Click intentionally does not fix this in code: it has no way to know what the caller expects. Reconfiguring the stream itself would mix encodings within one pro",
+        "category": "docs"
+      },
+      {
+        "file": "docs/faqs.md",
+        "line": 136,
+        "snippet": "This is not a bug in Click. In that particular case, the `code` command (VSCode's executable) is a launcher: it starts the real editor in the background, then e",
+        "category": "docs"
+      }
+    ],
+    "similarity_to_accepted": {},
+    "uncertainty_note": "Verified locally against pinned commit cf19179e8e2f via AST symbol inspection, docs, examples, tests, and CHANGES.md. Upstream PRs or external ecosystem plugins beyond this commit are not exhaustively verifiable offline."
+  },
+  {
+    "feature_id": "feat-config-integration",
+    "passed": true,
+    "status": "novel",
+    "rejection_reasons": [],
+    "api_symbol_hits": [
+      "section"
+    ],
+    "evidence_hits": [
+      {
+        "file": "src/click/_compat.py",
+        "line": 26,
+        "snippet": "force_readable: bool = False,",
+        "category": "source"
+      },
+      {
+        "file": "src/click/_compat.py",
+        "line": 27,
+        "snippet": "force_writable: bool = False,",
+        "category": "source"
+      },
+      {
+        "file": "src/click/_compat.py",
+        "line": 48,
+        "snippet": "return False",
+        "category": "source"
+      },
+      {
+        "file": "src/click/_compat.py",
+        "line": 65,
+        "snippet": "force_readable: bool = False,",
+        "category": "source"
+      },
+      {
+        "file": "src/click/_compat.py",
+        "line": 66,
+        "snippet": "force_writable: bool = False,",
+        "category": "source"
+      },
+      {
+        "file": "src/click/_compat.py",
+        "line": 98,
+        "snippet": "force_readable: bool = False,",
+        "category": "source"
+      },
+      {
+        "file": "src/click/_compat.py",
+        "line": 99,
+        "snippet": "force_writable: bool = False,",
+        "category": "source"
+      },
+      {
+        "file": "src/click/_compat.py",
+        "line": 125,
+        "snippet": "return False",
+        "category": "source"
+      },
+      {
+        "file": "src/click/_compat.py",
+        "line": 140,
+        "snippet": "return False",
+        "category": "source"
+      },
+      {
+        "file": "src/click/_compat.py",
+        "line": 150,
+        "snippet": "return False",
+        "category": "source"
+      },
+      {
+        "file": "src/click/_compat.py",
+        "line": 154,
+        "snippet": "def _is_binary_reader(stream: t.IO[t.Any], default: bool = False) -> bool:",
+        "category": "source"
+      },
+      {
+        "file": "src/click/_compat.py",
+        "line": 163,
+        "snippet": "def _is_binary_writer(stream: t.IO[t.Any], default: bool = False) -> bool:",
+        "category": "source"
+      }
+    ],
+    "similarity_to_accepted": {
+      "feat-command-aliases": 0.06,
+      "feat-aliased-group-prefix": 0.0,
+      "feat-option-constraints": 0.105,
+      "feat-retry-prompts": 0.03
+    },
+    "uncertainty_note": "Verified locally against pinned commit cf19179e8e2f via AST symbol inspection, docs, examples, tests, and CHANGES.md. Upstream PRs or external ecosystem plugins beyond this commit are not exhaustively verifiable offline."
+  },
+  {
+    "feature_id": "feat-lifecycle-hooks",
+    "passed": true,
+    "status": "novel",
+    "rejection_reasons": [],
+    "api_symbol_hits": [],
+    "evidence_hits": [],
+    "similarity_to_accepted": {
+      "feat-command-aliases": 0.079,
+      "feat-aliased-group-prefix": 0.034,
+      "feat-option-constraints": 0.093,
+      "feat-retry-prompts": 0.022,
+      "feat-config-integration": 0.043
+    },
+    "uncertainty_note": "Verified locally against pinned commit cf19179e8e2f via AST symbol inspection, docs, examples, tests, and CHANGES.md. Upstream PRs or external ecosystem plugins beyond this commit are not exhaustively verifiable offline."
+  },
+  {
+    "feature_id": "feat-json-param-type",
+    "passed": true,
+    "status": "novel",
+    "rejection_reasons": [],
+    "api_symbol_hits": [],
+    "evidence_hits": [],
+    "similarity_to_accepted": {
+      "feat-command-aliases": 0.03,
+      "feat-aliased-group-prefix": 0.0,
+      "feat-option-constraints": 0.026,
+      "feat-retry-prompts": 0.032,
+      "feat-config-integration": 0.046,
+      "feat-lifecycle-hooks": 0.018
+    },
+    "uncertainty_note": "Verified locally against pinned commit cf19179e8e2f via AST symbol inspection, docs, examples, tests, and CHANGES.md. Upstream PRs or external ecosystem plugins beyond this commit are not exhaustively verifiable offline."
+  },
+  {
+    "feature_id": "feat-duration-param-type",
+    "passed": false,
+    "status": "rejected_duplicate",
+    "rejection_reasons": [
+      "Too similar to previously accepted proposal(s): ['feat-json-param-type'] (similarity >= 0.42)."
+    ],
+    "api_symbol_hits": [],
+    "evidence_hits": [],
+    "similarity_to_accepted": {
+      "feat-command-aliases": 0.029,
+      "feat-aliased-group-prefix": 0.029,
+      "feat-option-constraints": 0.025,
+      "feat-retry-prompts": 0.031,
+      "feat-config-integration": 0.029,
+      "feat-lifecycle-hooks": 0.017,
+      "feat-json-param-type": 0.571
+    },
+    "uncertainty_note": "Verified locally against pinned commit cf19179e8e2f via AST symbol inspection, docs, examples, tests, and CHANGES.md. Upstream PRs or external ecosystem plugins beyond this commit are not exhaustively verifiable offline."
+  },
+  {
+    "feature_id": "feat-url-param-type",
+    "passed": false,
+    "status": "rejected_duplicate",
+    "rejection_reasons": [
+      "Too similar to previously accepted proposal(s): ['feat-json-param-type'] (similarity >= 0.42)."
+    ],
+    "api_symbol_hits": [],
+    "evidence_hits": [],
+    "similarity_to_accepted": {
+      "feat-command-aliases": 0.03,
+      "feat-aliased-group-prefix": 0.0,
+      "feat-option-constraints": 0.026,
+      "feat-retry-prompts": 0.032,
+      "feat-config-integration": 0.03,
+      "feat-lifecycle-hooks": 0.017,
+      "feat-json-param-type": 0.55
+    },
+    "uncertainty_note": "Verified locally against pinned commit cf19179e8e2f via AST symbol inspection, docs, examples, tests, and CHANGES.md. Upstream PRs or external ecosystem plugins beyond this commit are not exhaustively verifiable offline."
+  },
+  {
+    "feature_id": "feat-vague-smart-ui",
+    "passed": false,
+    "status": "rejected_untestable",
+    "rejection_reasons": [
+      "Proposal lacks concrete proposed API signatures or deterministic acceptance criteria."
+    ],
+    "api_symbol_hits": [],
+    "evidence_hits": [],
+    "similarity_to_accepted": {},
+    "uncertainty_note": "Verified locally against pinned commit cf19179e8e2f via AST symbol inspection, docs, examples, tests, and CHANGES.md. Upstream PRs or external ecosystem plugins beyond this commit are not exhaustively verifiable offline."
+  }
+]

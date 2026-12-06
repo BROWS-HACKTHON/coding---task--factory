@@ -1,0 +1,109 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\Ellur Gowrav\coding-task-factory
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.9
+collected 9 items
+
+..\..\..\generated_tasks\task_05_command_aliases\tests\test_feature.py F [ 11%]
+FFFFFFFF                                                                 [100%]
+
+================================== FAILURES ===================================
+__________________ test_command_aliases_attribute_normalized __________________
+..\..\..\generated_tasks\task_05_command_aliases\tests\test_feature.py:40: in test_command_aliases_attribute_normalized
+    cmd = click.Command("deploy", aliases=["dep", "d", "dep", "deploy"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+_______________________ test_invalid_empty_alias_raises _______________________
+..\..\..\generated_tasks\task_05_command_aliases\tests\test_feature.py:46: in test_invalid_empty_alias_raises
+    click.Command("deploy", aliases=[""])
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+____________________ test_invoke_canonical_and_alias_names ____________________
+..\..\..\generated_tasks\task_05_command_aliases\tests\test_feature.py:52: in test_invoke_canonical_and_alias_names
+    cli = _make_cli()
+          ^^^^^^^^^^^
+..\..\..\generated_tasks\task_05_command_aliases\tests\test_feature.py:20: in _make_cli
+    @cli.command(aliases=["co", "ci"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:1853: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+__________________ test_list_commands_returns_canonical_only __________________
+..\..\..\generated_tasks\task_05_command_aliases\tests\test_feature.py:67: in test_list_commands_returns_canonical_only
+    cli = _make_cli()
+          ^^^^^^^^^^^
+..\..\..\generated_tasks\task_05_command_aliases\tests\test_feature.py:20: in _make_cli
+    @cli.command(aliases=["co", "ci"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:1853: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+________________ test_add_command_extra_aliases_and_group_init ________________
+..\..\..\generated_tasks\task_05_command_aliases\tests\test_feature.py:74: in test_add_command_extra_aliases_and_group_init
+    sub = click.Command("build", callback=lambda: click.echo("built"), aliases=["b"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+_______________________ test_alias_collision_detection ________________________
+..\..\..\generated_tasks\task_05_command_aliases\tests\test_feature.py:90: in test_alias_collision_detection
+    grp.add_command(click.Command("push", aliases=["p"]))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+_________________ test_help_displays_aliases_and_skips_hidden _________________
+..\..\..\generated_tasks\task_05_command_aliases\tests\test_feature.py:103: in test_help_displays_aliases_and_skips_hidden
+    cli = _make_cli()
+          ^^^^^^^^^^^
+..\..\..\generated_tasks\task_05_command_aliases\tests\test_feature.py:20: in _make_cli
+    @cli.command(aliases=["co", "ci"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:1853: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+________________ test_alias_with_subgroup_and_token_normalize _________________
+..\..\..\generated_tasks\task_05_command_aliases\tests\test_feature.py:117: in test_alias_with_subgroup_and_token_normalize
+    @root.group(aliases=["db"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:1905: in decorator
+    cmd: Group = group(*args, **kwargs)(f)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:1743: in __init__
+    super().__init__(name, **kwargs)
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+____________________ test_alias_chain_and_shell_completion ____________________
+..\..\..\generated_tasks\task_05_command_aliases\tests\test_feature.py:135: in test_alias_chain_and_shell_completion
+    @pipe.command(aliases=["l"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:1853: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+- generated xml file: C:\Users\Ellur Gowrav\coding-task-factory\output\logs\task_05_command_aliases\baseline_f2p.xml -
+=========================== short test summary info ===========================
+FAILED ..\..\..\generated_tasks\task_05_command_aliases\tests\test_feature.py::test_command_aliases_attribute_normalized
+FAILED ..\..\..\generated_tasks\task_05_command_aliases\tests\test_feature.py::test_invalid_empty_alias_raises
+FAILED ..\..\..\generated_tasks\task_05_command_aliases\tests\test_feature.py::test_invoke_canonical_and_alias_names
+FAILED ..\..\..\generated_tasks\task_05_command_aliases\tests\test_feature.py::test_list_commands_returns_canonical_only
+FAILED ..\..\..\generated_tasks\task_05_command_aliases\tests\test_feature.py::test_add_command_extra_aliases_and_group_init
+FAILED ..\..\..\generated_tasks\task_05_command_aliases\tests\test_feature.py::test_alias_collision_detection
+FAILED ..\..\..\generated_tasks\task_05_command_aliases\tests\test_feature.py::test_help_displays_aliases_and_skips_hidden
+FAILED ..\..\..\generated_tasks\task_05_command_aliases\tests\test_feature.py::test_alias_with_subgroup_and_token_normalize
+FAILED ..\..\..\generated_tasks\task_05_command_aliases\tests\test_feature.py::test_alias_chain_and_shell_completion
+============================== 9 failed in 0.47s ==============================
+

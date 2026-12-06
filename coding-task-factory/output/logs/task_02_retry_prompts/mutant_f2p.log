@@ -1,0 +1,27 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\Ellur Gowrav\coding-task-factory
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.9
+collected 8 items
+
+..\..\..\generated_tasks\task_02_retry_prompts\tests\test_feature.py F.. [ 37%]
+....F                                                                    [100%]
+
+================================== FAILURES ===================================
+___________________ test_prompt_succeeds_within_retry_limit ___________________
+..\..\..\generated_tasks\task_02_retry_prompts\tests\test_feature.py:22: in test_prompt_succeeds_within_retry_limit
+    assert res.exit_code == 0
+E   assert 2 == 0
+E    +  where 2 = <Result SystemExit(2)>.exit_code
+___________________ test_option_prompt_forwards_max_retries ___________________
+..\..\..\generated_tasks\task_02_retry_prompts\tests\test_feature.py:110: in test_option_prompt_forwards_max_retries
+    assert ok.exit_code == 0
+E   assert 2 == 0
+E    +  where 2 = <Result SystemExit(2)>.exit_code
+- generated xml file: C:\Users\Ellur Gowrav\coding-task-factory\output\logs\task_02_retry_prompts\mutant_f2p.xml -
+=========================== short test summary info ===========================
+FAILED ..\..\..\generated_tasks\task_02_retry_prompts\tests\test_feature.py::test_prompt_succeeds_within_retry_limit
+FAILED ..\..\..\generated_tasks\task_02_retry_prompts\tests\test_feature.py::test_option_prompt_forwards_max_retries
+========================= 2 failed, 6 passed in 0.88s =========================
+

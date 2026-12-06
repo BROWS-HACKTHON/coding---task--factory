@@ -1,0 +1,1175 @@
+{
+  "selected_count": 5,
+  "selected_tasks": [
+    {
+      "rank": 1,
+      "task_dir_name": "task_01_lifecycle_hooks",
+      "proposal": {
+        "feature_id": "feat-lifecycle-hooks",
+        "title": "Command Lifecycle Hooks",
+        "slug": "lifecycle_hooks",
+        "extension_point": "lifecycle_execution",
+        "problem_statement": "Click only provides Group.result_callback() for post-execution on groups, leaving standalone commands and subcommands without structured before_invoke, after_invoke, or on_error lifecycle hooks.",
+        "expected_behavior": "Command and Group support before_invoke, after_invoke, and on_error hook callbacks registered via constructor kwargs or decorators (@cmd.before_invoke, @cmd.after_invoke, @cmd.on_error). Hooks execute in FIFO order around command invocation with clean exception propagation.",
+        "proposed_api": [
+          "Command(before_invoke=..., after_invoke=..., on_error=...)",
+          "Command.before_invoke(func)",
+          "Command.after_invoke(func)",
+          "Command.on_error(func)"
+        ],
+        "target_modules": [
+          "src/click/core.py"
+        ],
+        "relevant_existing_tests": [
+          "tests/test_basic.py",
+          "tests/test_chain.py",
+          "tests/test_commands.py",
+          "tests/test_context.py"
+        ],
+        "acceptance_criteria": [
+          "before_invoke(ctx) runs in registration order before the command callback",
+          "If before_invoke raises, main callback and after_invoke are skipped and on_error runs",
+          "after_invoke(ctx, result) runs in registration order after callback success without altering return value",
+          "on_error(ctx, exc) runs on exceptions from before_invoke, callback, or after_invoke and preserves exception propagation",
+          "Hooks work independently on standalone Commands, Groups, and subcommands",
+          "Constructor parameters and decorator methods both register hooks cleanly"
+        ],
+        "regression_risks": [
+          "Group.invoke invokes super().invoke(ctx) which must fire group hooks once per invocation"
+        ],
+        "estimated_complexity": "medium",
+        "is_bug_fix": false,
+        "keywords": [
+          "before_invoke",
+          "after_invoke",
+          "on_error",
+          "lifecycle_hooks"
+        ],
+        "novelty_notes": "Command class has no before_invoke, after_invoke, or on_error methods.",
+        "difficulty": "medium"
+      },
+      "novelty": {
+        "feature_id": "feat-lifecycle-hooks",
+        "passed": true,
+        "status": "novel",
+        "rejection_reasons": [],
+        "api_symbol_hits": [],
+        "evidence_hits": [],
+        "similarity_to_accepted": {
+          "feat-command-aliases": 0.079,
+          "feat-aliased-group-prefix": 0.034,
+          "feat-option-constraints": 0.093,
+          "feat-retry-prompts": 0.022,
+          "feat-config-integration": 0.043
+        },
+        "uncertainty_note": "Verified locally against pinned commit cf19179e8e2f via AST symbol inspection, docs, examples, tests, and CHANGES.md. Upstream PRs or external ecosystem plugins beyond this commit are not exhaustively verifiable offline."
+      },
+      "scores": {
+        "feature_distinctness": 0.95,
+        "implementation_feasibility": 0.9,
+        "user_value": 0.92,
+        "testability": 1.0,
+        "repository_fit": 0.94,
+        "novelty_evidence": 0.95,
+        "regression_safety": 0.88,
+        "diversity_penalty": 0.0,
+        "total_score": 0.9396
+      },
+      "selected": true,
+      "decision_reason": "Selected rank 1 (score=0.9396, extension_point=lifecycle_execution)."
+    },
+    {
+      "rank": 2,
+      "task_dir_name": "task_02_retry_prompts",
+      "proposal": {
+        "feature_id": "feat-retry-prompts",
+        "title": "Retry-Limited Interactive Prompts",
+        "slug": "retry_prompts",
+        "extension_point": "interactive_prompting",
+        "problem_statement": "click.prompt() and click.confirm() loop indefinitely when validation fails or confirmation inputs mismatch, risking infinite hangs in automated or interactive workflows.",
+        "expected_behavior": "prompt(), confirm(), and Option accept max_retries: int | None = None. When max_retries >= 0, failed type conversions, confirmation mismatches, or invalid confirm inputs re-prompt up to max_retries times (max_retries + 1 total attempts) and raise UsageError upon exhaustion. Negative max_retries raises ValueError; Ctrl+C/EOF continues raising Abort immediately.",
+        "proposed_api": [
+          "click.prompt(..., max_retries: int | None = None)",
+          "click.confirm(..., max_retries: int | None = None)",
+          "click.Option(..., max_retries: int | None = None)"
+        ],
+        "target_modules": [
+          "src/click/termui.py",
+          "src/click/core.py"
+        ],
+        "relevant_existing_tests": [
+          "tests/test_options.py",
+          "tests/test_termui.py",
+          "tests/test_utils/test_confirm.py",
+          "tests/test_utils/test_prompt.py"
+        ],
+        "acceptance_criteria": [
+          "max_retries=None preserves unbounded retry behavior",
+          "max_retries=N allows 1 initial attempt plus N retries before raising UsageError",
+          "max_retries=0 fails on the first invalid input without retrying",
+          "max_retries < 0 raises ValueError immediately",
+          "hide_input=True continues masking hidden values in error messages",
+          "confirmation_prompt mismatches count toward retries and exhaust cleanly",
+          "Option(..., prompt=..., max_retries=...) forwards max_retries for both text and bool flags"
+        ],
+        "regression_risks": [
+          "Existing prompt/confirm error text formatting must remain intact",
+          "Abort on EOF/KeyboardInterrupt must still precede retry exhaustion"
+        ],
+        "estimated_complexity": "medium",
+        "is_bug_fix": false,
+        "keywords": [
+          "max_retries",
+          "retry_prompts",
+          "prompt",
+          "confirm"
+        ],
+        "novelty_notes": "Neither prompt() nor confirm() nor Option accepts max_retries.",
+        "difficulty": "medium"
+      },
+      "novelty": {
+        "feature_id": "feat-retry-prompts",
+        "passed": true,
+        "status": "novel",
+        "rejection_reasons": [],
+        "api_symbol_hits": [],
+        "evidence_hits": [],
+        "similarity_to_accepted": {
+          "feat-command-aliases": 0.041,
+          "feat-aliased-group-prefix": 0.0,
+          "feat-option-constraints": 0.057
+        },
+        "uncertainty_note": "Verified locally against pinned commit cf19179e8e2f via AST symbol inspection, docs, examples, tests, and CHANGES.md. Upstream PRs or external ecosystem plugins beyond this commit are not exhaustively verifiable offline."
+      },
+      "scores": {
+        "feature_distinctness": 0.95,
+        "implementation_feasibility": 0.9,
+        "user_value": 0.92,
+        "testability": 1.0,
+        "repository_fit": 0.94,
+        "novelty_evidence": 0.95,
+        "regression_safety": 0.88,
+        "diversity_penalty": 0.0,
+        "total_score": 0.9396
+      },
+      "selected": true,
+      "decision_reason": "Selected rank 2 (score=0.9396, extension_point=interactive_prompting)."
+    },
+    {
+      "rank": 3,
+      "task_dir_name": "task_03_option_constraints",
+      "proposal": {
+        "feature_id": "feat-option-constraints",
+        "title": "Declarative Option Constraints",
+        "slug": "option_constraints",
+        "extension_point": "parameter_validation",
+        "problem_statement": "Click provides no declarative API for cross-parameter rules such as mutually exclusive options, required-together groups, dependency requirements, or pairwise conflicts, forcing users to write ad-hoc callbacks.",
+        "expected_behavior": "Click exports MutuallyExclusive, RequiredTogether, Requires, and Conflicts constraint objects alongside @click.constraint(...) and Command(constraints=...). Constraints evaluate post-parse using ParameterSource so ParameterSource.DEFAULT values do not count as explicitly provided, while CLI, envvar, and default_map values do; violations raise UsageError with clear diagnostics.",
+        "proposed_api": [
+          "click.MutuallyExclusive(*options, required=False, message=None)",
+          "click.RequiredTogether(*options, message=None)",
+          "click.Requires(option, requires, message=None)",
+          "click.Conflicts(option, conflicts_with, message=None)",
+          "click.constraint(constraint)",
+          "Command(constraints=...)"
+        ],
+        "target_modules": [
+          "src/click/__init__.py",
+          "src/click/core.py",
+          "src/click/decorators.py"
+        ],
+        "relevant_existing_tests": [
+          "tests/test_basic.py",
+          "tests/test_context.py",
+          "tests/test_defaults.py",
+          "tests/test_options.py"
+        ],
+        "acceptance_criteria": [
+          "MutuallyExclusive rejects >=2 provided options and enforces >=1 when required=True",
+          "RequiredTogether succeeds when none or all options are provided, fails on partial sets",
+          "Requires fails when source option is provided without all required targets",
+          "Conflicts fails when source option and any conflicting option are both provided",
+          "Default parameter values (ParameterSource.DEFAULT) do not trigger false constraint failures",
+          "resilient_parsing mode skips constraint enforcement for shell completion",
+          "Unknown option names in constraint definitions raise ValueError"
+        ],
+        "regression_risks": [
+          "test_imports.py restricts top-level imports on import click",
+          "Command.to_info_dict() must remain unchanged when no constraints are used"
+        ],
+        "estimated_complexity": "high",
+        "is_bug_fix": false,
+        "keywords": [
+          "constraints",
+          "mutually_exclusive",
+          "required_together",
+          "conflicts"
+        ],
+        "novelty_notes": "Zero constraint or exclusivity classes exist in Click 8.5.1.",
+        "difficulty": "hard"
+      },
+      "novelty": {
+        "feature_id": "feat-option-constraints",
+        "passed": true,
+        "status": "novel",
+        "rejection_reasons": [],
+        "api_symbol_hits": [],
+        "evidence_hits": [
+          {
+            "file": "src/click/_compat.py",
+            "line": 26,
+            "snippet": "force_readable: bool = False,",
+            "category": "source"
+          },
+          {
+            "file": "src/click/_compat.py",
+            "line": 27,
+            "snippet": "force_writable: bool = False,",
+            "category": "source"
+          },
+          {
+            "file": "src/click/_compat.py",
+            "line": 48,
+            "snippet": "return False",
+            "category": "source"
+          },
+          {
+            "file": "src/click/_compat.py",
+            "line": 65,
+            "snippet": "force_readable: bool = False,",
+            "category": "source"
+          },
+          {
+            "file": "src/click/_compat.py",
+            "line": 66,
+            "snippet": "force_writable: bool = False,",
+            "category": "source"
+          },
+          {
+            "file": "src/click/_compat.py",
+            "line": 98,
+            "snippet": "force_readable: bool = False,",
+            "category": "source"
+          },
+          {
+            "file": "src/click/_compat.py",
+            "line": 99,
+            "snippet": "force_writable: bool = False,",
+            "category": "source"
+          },
+          {
+            "file": "src/click/_compat.py",
+            "line": 125,
+            "snippet": "return False",
+            "category": "source"
+          },
+          {
+            "file": "src/click/_compat.py",
+            "line": 140,
+            "snippet": "return False",
+            "category": "source"
+          },
+          {
+            "file": "src/click/_compat.py",
+            "line": 150,
+            "snippet": "return False",
+            "category": "source"
+          },
+          {
+            "file": "src/click/_compat.py",
+            "line": 154,
+            "snippet": "def _is_binary_reader(stream: t.IO[t.Any], default: bool = False) -> bool:",
+            "category": "source"
+          },
+          {
+            "file": "src/click/_compat.py",
+            "line": 163,
+            "snippet": "def _is_binary_writer(stream: t.IO[t.Any], default: bool = False) -> bool:",
+            "category": "source"
+          }
+        ],
+        "similarity_to_accepted": {
+          "feat-command-aliases": 0.055,
+          "feat-aliased-group-prefix": 0.013
+        },
+        "uncertainty_note": "Verified locally against pinned commit cf19179e8e2f via AST symbol inspection, docs, examples, tests, and CHANGES.md. Upstream PRs or external ecosystem plugins beyond this commit are not exhaustively verifiable offline."
+      },
+      "scores": {
+        "feature_distinctness": 0.95,
+        "implementation_feasibility": 0.85,
+        "user_value": 0.92,
+        "testability": 1.0,
+        "repository_fit": 0.94,
+        "novelty_evidence": 0.95,
+        "regression_safety": 0.88,
+        "diversity_penalty": 0.0,
+        "total_score": 0.9316
+      },
+      "selected": true,
+      "decision_reason": "Selected rank 3 (score=0.9316, extension_point=parameter_validation)."
+    },
+    {
+      "rank": 4,
+      "task_dir_name": "task_04_config_integration",
+      "proposal": {
+        "feature_id": "feat-config-integration",
+        "title": "Configuration-File Integration",
+        "slug": "config_integration",
+        "extension_point": "context_defaults",
+        "problem_statement": "Click provides Context.default_map in memory but offers no built-in way to load JSON, TOML, or INI configuration files into default_map while respecting Click's CLI > envvar > default_map > default precedence.",
+        "expected_behavior": "Click exposes load_config(path, format=None, section=None), Context.apply_config(data, override=False), and @click.config_option(...) which eagerly loads config files into ctx.default_map so nested commands and options receive defaults while CLI flags and envvars continue taking precedence.",
+        "proposed_api": [
+          "click.load_config(path, *, format=None, section=None)",
+          "Context.apply_config(data, *, override=False)",
+          "click.config_option(*param_decls, format=None, section=None, override=False, **attrs)"
+        ],
+        "target_modules": [
+          "src/click/__init__.py",
+          "src/click/core.py",
+          "src/click/decorators.py",
+          "src/click/utils.py"
+        ],
+        "relevant_existing_tests": [
+          "tests/test_context.py",
+          "tests/test_defaults.py",
+          "tests/test_imports.py",
+          "tests/test_options.py"
+        ],
+        "acceptance_criteria": [
+          "load_config parses JSON, TOML, and INI files via lazy stdlib imports",
+          "section parameter supports dotted nested lookup (e.g. 'tool.myapp')",
+          "Context.apply_config populates default_map without clobbering existing keys unless override=True",
+          "@click.config_option loads config eagerly before non-eager parameters",
+          "Precedence strictly preserves CLI > envvar > config(default_map) > option default",
+          "Works across Group and nested subcommands",
+          "Invalid file syntax raises BadParameter / FileError cleanly"
+        ],
+        "regression_risks": [
+          "Must lazy-import json, tomllib, configparser, pathlib to satisfy test_imports.py"
+        ],
+        "estimated_complexity": "high",
+        "is_bug_fix": false,
+        "keywords": [
+          "load_config",
+          "apply_config",
+          "config_option",
+          "default_map"
+        ],
+        "novelty_notes": "No built-in config_option or load_config API exists in Click 8.5.1.",
+        "difficulty": "hard"
+      },
+      "novelty": {
+        "feature_id": "feat-config-integration",
+        "passed": true,
+        "status": "novel",
+        "rejection_reasons": [],
+        "api_symbol_hits": [
+          "section"
+        ],
+        "evidence_hits": [
+          {
+            "file": "src/click/_compat.py",
+            "line": 26,
+            "snippet": "force_readable: bool = False,",
+            "category": "source"
+          },
+          {
+            "file": "src/click/_compat.py",
+            "line": 27,
+            "snippet": "force_writable: bool = False,",
+            "category": "source"
+          },
+          {
+            "file": "src/click/_compat.py",
+            "line": 48,
+            "snippet": "return False",
+            "category": "source"
+          },
+          {
+            "file": "src/click/_compat.py",
+            "line": 65,
+            "snippet": "force_readable: bool = False,",
+            "category": "source"
+          },
+          {
+            "file": "src/click/_compat.py",
+            "line": 66,
+            "snippet": "force_writable: bool = False,",
+            "category": "source"
+          },
+          {
+            "file": "src/click/_compat.py",
+            "line": 98,
+            "snippet": "force_readable: bool = False,",
+            "category": "source"
+          },
+          {
+            "file": "src/click/_compat.py",
+            "line": 99,
+            "snippet": "force_writable: bool = False,",
+            "category": "source"
+          },
+          {
+            "file": "src/click/_compat.py",
+            "line": 125,
+            "snippet": "return False",
+            "category": "source"
+          },
+          {
+            "file": "src/click/_compat.py",
+            "line": 140,
+            "snippet": "return False",
+            "category": "source"
+          },
+          {
+            "file": "src/click/_compat.py",
+            "line": 150,
+            "snippet": "return False",
+            "category": "source"
+          },
+          {
+            "file": "src/click/_compat.py",
+            "line": 154,
+            "snippet": "def _is_binary_reader(stream: t.IO[t.Any], default: bool = False) -> bool:",
+            "category": "source"
+          },
+          {
+            "file": "src/click/_compat.py",
+            "line": 163,
+            "snippet": "def _is_binary_writer(stream: t.IO[t.Any], default: bool = False) -> bool:",
+            "category": "source"
+          }
+        ],
+        "similarity_to_accepted": {
+          "feat-command-aliases": 0.06,
+          "feat-aliased-group-prefix": 0.0,
+          "feat-option-constraints": 0.105,
+          "feat-retry-prompts": 0.03
+        },
+        "uncertainty_note": "Verified locally against pinned commit cf19179e8e2f via AST symbol inspection, docs, examples, tests, and CHANGES.md. Upstream PRs or external ecosystem plugins beyond this commit are not exhaustively verifiable offline."
+      },
+      "scores": {
+        "feature_distinctness": 0.95,
+        "implementation_feasibility": 0.85,
+        "user_value": 0.92,
+        "testability": 1.0,
+        "repository_fit": 0.94,
+        "novelty_evidence": 0.85,
+        "regression_safety": 0.82,
+        "diversity_penalty": 0.0,
+        "total_score": 0.918
+      },
+      "selected": true,
+      "decision_reason": "Selected rank 4 (score=0.918, extension_point=context_defaults)."
+    },
+    {
+      "rank": 5,
+      "task_dir_name": "task_05_command_aliases",
+      "proposal": {
+        "feature_id": "feat-command-aliases",
+        "title": "Built-in Command Aliases",
+        "slug": "command_aliases",
+        "extension_point": "command_dispatch",
+        "problem_statement": "Click only documents a manual Group subclass recipe in examples/aliases and lacks first-class command alias registration, collision checking, help formatting, and shell completion for aliases.",
+        "expected_behavior": "Command and Group accept an `aliases` sequence; Group.add_command checks alias collisions; Group.get_command and resolve_command resolve aliases to the canonical Command while preserving list_commands canonical names; format_commands displays aliases in help output; shell_complete includes aliases.",
+        "proposed_api": [
+          "Command(aliases=...)",
+          "Group.add_command(cmd, name=None, aliases=None)",
+          "Group.get_command(ctx, cmd_name)",
+          "Group.resolve_command(ctx, args)",
+          "Group.format_commands(ctx, formatter)",
+          "Group.shell_complete(ctx, incomplete)"
+        ],
+        "target_modules": [
+          "src/click/core.py"
+        ],
+        "relevant_existing_tests": [
+          "tests/test_commands.py",
+          "tests/test_formatting.py",
+          "tests/test_normalization.py",
+          "tests/test_shell_completion.py"
+        ],
+        "acceptance_criteria": [
+          "Commands and sub-groups can declare one or more string aliases via aliases=...",
+          "Invoking any registered alias executes the target command with canonical ctx.info_name / invoked_subcommand",
+          "Alias collisions with existing command names or other aliases raise ValueError",
+          "Help output displays aliases alongside command names without listing duplicate rows",
+          "Hidden commands do not expose aliases in help or shell completion",
+          "list_commands() continues returning only canonical command names"
+        ],
+        "regression_risks": [
+          "Command.to_info_dict() schema must remain backward-compatible for existing tests",
+          "Help formatting without aliases must remain byte-for-byte identical"
+        ],
+        "estimated_complexity": "medium",
+        "is_bug_fix": false,
+        "keywords": [
+          "aliases",
+          "command_aliases",
+          "add_command",
+          "resolve_command"
+        ],
+        "novelty_notes": "Checked Command.__init__ and Group.add_command; examples/aliases is only an external user recipe.",
+        "difficulty": "medium"
+      },
+      "novelty": {
+        "feature_id": "feat-command-aliases",
+        "passed": true,
+        "status": "novel",
+        "rejection_reasons": [],
+        "api_symbol_hits": [
+          "add_command",
+          "format_commands",
+          "get_command",
+          "resolve_command",
+          "shell_complete"
+        ],
+        "evidence_hits": [
+          {
+            "file": "src/click/core.py",
+            "line": 76,
+            "snippet": "command = multi.get_command(ctx, name)",
+            "category": "source"
+          },
+          {
+            "file": "src/click/core.py",
+            "line": 1416,
+            "snippet": "def shell_complete(self, ctx: Context, incomplete: str) -> list[CompletionItem]:",
+            "category": "source"
+          },
+          {
+            "file": "src/click/core.py",
+            "line": 1646,
+            "snippet": "from .shell_completion import shell_complete",
+            "category": "source"
+          },
+          {
+            "file": "src/click/core.py",
+            "line": 1648,
+            "snippet": "rv = shell_complete(self, ctx_args, prog_name, complete_var, instruction)",
+            "category": "source"
+          },
+          {
+            "file": "src/click/core.py",
+            "line": 1790,
+            "snippet": "command = self.get_command(ctx, name)",
+            "category": "source"
+          },
+          {
+            "file": "src/click/core.py",
+            "line": 1803,
+            "snippet": "def add_command(self, cmd: Command, name: str | None = None) -> None:",
+            "category": "source"
+          },
+          {
+            "file": "src/click/core.py",
+            "line": 1827,
+            "snippet": "calling :meth:`add_command`.",
+            "category": "source"
+          },
+          {
+            "file": "src/click/core.py",
+            "line": 1854,
+            "snippet": "self.add_command(cmd)",
+            "category": "source"
+          },
+          {
+            "file": "src/click/core.py",
+            "line": 1876,
+            "snippet": "calling :meth:`add_command`.",
+            "category": "source"
+          },
+          {
+            "file": "src/click/core.py",
+            "line": 1906,
+            "snippet": "self.add_command(cmd)",
+            "category": "source"
+          },
+          {
+            "file": "src/click/core.py",
+            "line": 1959,
+            "snippet": "def get_command(self, ctx: Context, cmd_name: str) -> Command | None:",
+            "category": "source"
+          },
+          {
+            "file": "src/click/core.py",
+            "line": 1976,
+            "snippet": "self.format_commands(ctx, formatter)",
+            "category": "source"
+          }
+        ],
+        "similarity_to_accepted": {},
+        "uncertainty_note": "Verified locally against pinned commit cf19179e8e2f via AST symbol inspection, docs, examples, tests, and CHANGES.md. Upstream PRs or external ecosystem plugins beyond this commit are not exhaustively verifiable offline."
+      },
+      "scores": {
+        "feature_distinctness": 0.95,
+        "implementation_feasibility": 0.9,
+        "user_value": 0.92,
+        "testability": 1.0,
+        "repository_fit": 0.94,
+        "novelty_evidence": 0.55,
+        "regression_safety": 0.88,
+        "diversity_penalty": 0.0,
+        "total_score": 0.8996
+      },
+      "selected": true,
+      "decision_reason": "Selected rank 5 (score=0.8996, extension_point=command_dispatch)."
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "rank": 0,
+      "task_dir_name": "",
+      "proposal": {
+        "feature_id": "feat-fix-prompt-ansi",
+        "title": "Fix ANSI stripping crash in prompt",
+        "slug": "fix_prompt_ansi",
+        "extension_point": "interactive_prompting",
+        "problem_statement": "Fix a bug where prompt crashes on broken ANSI sequences.",
+        "expected_behavior": "Fix bug in prompt ANSI handling without adding new behavior.",
+        "proposed_api": [
+          "click.prompt"
+        ],
+        "target_modules": [
+          "src/click/termui.py"
+        ],
+        "relevant_existing_tests": [
+          "tests/test_termui.py"
+        ],
+        "acceptance_criteria": [
+          "Does not crash on ANSI escape input"
+        ],
+        "regression_risks": [
+          "Low"
+        ],
+        "estimated_complexity": "low",
+        "is_bug_fix": true,
+        "keywords": [
+          "fix",
+          "bug",
+          "ansi",
+          "prompt"
+        ],
+        "novelty_notes": "Out-of-scope bug-fix proposal for testing Stage 4 filtering.",
+        "difficulty": "easy"
+      },
+      "novelty": {
+        "feature_id": "feat-fix-prompt-ansi",
+        "passed": false,
+        "status": "rejected_bug_fix",
+        "rejection_reasons": [
+          "Proposal is framed as a bug fix rather than a new feature or behavior extension."
+        ],
+        "api_symbol_hits": [],
+        "evidence_hits": [
+          {
+            "file": "src/click/_compat.py",
+            "line": 87,
+            "snippet": "traditionally implement.  As such, this fix-up code is necessary in",
+            "category": "source"
+          },
+          {
+            "file": "src/click/_compat.py",
+            "line": 509,
+            "snippet": "# ._termui_impl._PagerWriter handles stripping ansi itself,",
+            "category": "source"
+          },
+          {
+            "file": "src/click/_winconsole.py",
+            "line": 3,
+            "snippet": "# the discussion to issue1602 in the Python bug tracker.",
+            "category": "source"
+          },
+          {
+            "file": "src/click/shell_completion.py",
+            "line": 474,
+            "snippet": "# fix than this method.)",
+            "category": "source"
+          },
+          {
+            "file": "src/click/shell_completion.py",
+            "line": 503,
+            "snippet": "fix completion errors with multi-line help strings.",
+            "category": "source"
+          },
+          {
+            "file": "src/click/termui.py",
+            "line": 242,
+            "snippet": "# A doc bug has been filed at https://bugs.python.org/issue24711",
+            "category": "source"
+          },
+          {
+            "file": "src/click/termui.py",
+            "line": 697,
+            "snippet": ":param text: the string to style with ansi codes.",
+            "category": "source"
+          },
+          {
+            "file": "docs/faqs.md",
+            "line": 25,
+            "snippet": "This is not a bug in Click. The decorator replaced the function with a {class}`Command` object. Calling that object runs the Click pipeline, and its argument is",
+            "category": "docs"
+          },
+          {
+            "file": "docs/faqs.md",
+            "line": 92,
+            "snippet": "This is not a bug in Click. When `<stdout>` is a console, Click relies on the Windows console API, which supports full Unicode rendering. But when `<stdout>` is",
+            "category": "docs"
+          },
+          {
+            "file": "docs/faqs.md",
+            "line": 104,
+            "snippet": "This is not a bug for Click to fix, but a system configuration. It will naturally go away with UTF-8 mode becoming the default in Python 3.15 (see [PEP 686](htt",
+            "category": "docs"
+          },
+          {
+            "file": "docs/faqs.md",
+            "line": 108,
+            "snippet": "Click intentionally does not fix this in code: it has no way to know what the caller expects. Reconfiguring the stream itself would mix encodings within one pro",
+            "category": "docs"
+          },
+          {
+            "file": "docs/faqs.md",
+            "line": 136,
+            "snippet": "This is not a bug in Click. In that particular case, the `code` command (VSCode's executable) is a launcher: it starts the real editor in the background, then e",
+            "category": "docs"
+          }
+        ],
+        "similarity_to_accepted": {},
+        "uncertainty_note": "Verified locally against pinned commit cf19179e8e2f via AST symbol inspection, docs, examples, tests, and CHANGES.md. Upstream PRs or external ecosystem plugins beyond this commit are not exhaustively verifiable offline."
+      },
+      "scores": {
+        "feature_distinctness": 0.0,
+        "implementation_feasibility": 0.0,
+        "user_value": 0.0,
+        "testability": 0.0,
+        "repository_fit": 0.0,
+        "novelty_evidence": 0.0,
+        "regression_safety": 0.0,
+        "diversity_penalty": 0.0,
+        "total_score": 0.0
+      },
+      "selected": false,
+      "decision_reason": "Proposal is framed as a bug fix rather than a new feature or behavior extension."
+    },
+    {
+      "rank": 0,
+      "task_dir_name": "",
+      "proposal": {
+        "feature_id": "feat-duration-param-type",
+        "title": "Duration Parameter Type",
+        "slug": "duration_param_type",
+        "extension_point": "param_types",
+        "problem_statement": "Provide a built-in ParamType that parses durations like 5m or 2h.",
+        "expected_behavior": "Add click.types.DurationParamType returning timedelta.",
+        "proposed_api": [
+          "click.types.DurationParamType",
+          "click.DURATION"
+        ],
+        "target_modules": [
+          "src/click/types.py",
+          "src/click/__init__.py"
+        ],
+        "relevant_existing_tests": [
+          "tests/test_types/test_Choice.py",
+          "tests/test_types/test_convert_type.py",
+          "tests/test_types/test_File.py",
+          "tests/test_types/test_FloatRange.py",
+          "tests/test_types/test_FuncParamType.py",
+          "tests/test_types/test_IntRange.py",
+          "tests/test_types/test_ParamType.py",
+          "tests/test_types/test_Path.py"
+        ],
+        "acceptance_criteria": [
+          "Parses compact duration strings into datetime.timedelta"
+        ],
+        "regression_risks": [
+          "Low"
+        ],
+        "estimated_complexity": "medium",
+        "is_bug_fix": false,
+        "keywords": [
+          "DurationParamType",
+          "DURATION",
+          "param_type"
+        ],
+        "novelty_notes": "Prototype candidate from v1 pack.",
+        "difficulty": "medium"
+      },
+      "novelty": {
+        "feature_id": "feat-duration-param-type",
+        "passed": false,
+        "status": "rejected_duplicate",
+        "rejection_reasons": [
+          "Too similar to previously accepted proposal(s): ['feat-json-param-type'] (similarity >= 0.42)."
+        ],
+        "api_symbol_hits": [],
+        "evidence_hits": [],
+        "similarity_to_accepted": {
+          "feat-command-aliases": 0.029,
+          "feat-aliased-group-prefix": 0.029,
+          "feat-option-constraints": 0.025,
+          "feat-retry-prompts": 0.031,
+          "feat-config-integration": 0.029,
+          "feat-lifecycle-hooks": 0.017,
+          "feat-json-param-type": 0.571
+        },
+        "uncertainty_note": "Verified locally against pinned commit cf19179e8e2f via AST symbol inspection, docs, examples, tests, and CHANGES.md. Upstream PRs or external ecosystem plugins beyond this commit are not exhaustively verifiable offline."
+      },
+      "scores": {
+        "feature_distinctness": 0.0,
+        "implementation_feasibility": 0.0,
+        "user_value": 0.0,
+        "testability": 0.0,
+        "repository_fit": 0.0,
+        "novelty_evidence": 0.0,
+        "regression_safety": 0.0,
+        "diversity_penalty": 0.0,
+        "total_score": 0.0
+      },
+      "selected": false,
+      "decision_reason": "Too similar to previously accepted proposal(s): ['feat-json-param-type'] (similarity >= 0.42)."
+    },
+    {
+      "rank": 0,
+      "task_dir_name": "",
+      "proposal": {
+        "feature_id": "feat-url-param-type",
+        "title": "URL Parameter Type",
+        "slug": "url_param_type",
+        "extension_point": "param_types",
+        "problem_statement": "Provide a built-in ParamType that validates HTTP(S) URLs.",
+        "expected_behavior": "Add click.types.UrlParamType.",
+        "proposed_api": [
+          "click.types.UrlParamType"
+        ],
+        "target_modules": [
+          "src/click/types.py"
+        ],
+        "relevant_existing_tests": [
+          "tests/test_types/test_Choice.py",
+          "tests/test_types/test_convert_type.py",
+          "tests/test_types/test_File.py",
+          "tests/test_types/test_FloatRange.py",
+          "tests/test_types/test_FuncParamType.py",
+          "tests/test_types/test_IntRange.py",
+          "tests/test_types/test_ParamType.py",
+          "tests/test_types/test_Path.py"
+        ],
+        "acceptance_criteria": [
+          "Validates scheme and netloc"
+        ],
+        "regression_risks": [
+          "Low"
+        ],
+        "estimated_complexity": "low",
+        "is_bug_fix": false,
+        "keywords": [
+          "UrlParamType",
+          "url",
+          "param_type"
+        ],
+        "novelty_notes": "Prototype candidate from v1 pack.",
+        "difficulty": "easy"
+      },
+      "novelty": {
+        "feature_id": "feat-url-param-type",
+        "passed": false,
+        "status": "rejected_duplicate",
+        "rejection_reasons": [
+          "Too similar to previously accepted proposal(s): ['feat-json-param-type'] (similarity >= 0.42)."
+        ],
+        "api_symbol_hits": [],
+        "evidence_hits": [],
+        "similarity_to_accepted": {
+          "feat-command-aliases": 0.03,
+          "feat-aliased-group-prefix": 0.0,
+          "feat-option-constraints": 0.026,
+          "feat-retry-prompts": 0.032,
+          "feat-config-integration": 0.03,
+          "feat-lifecycle-hooks": 0.017,
+          "feat-json-param-type": 0.55
+        },
+        "uncertainty_note": "Verified locally against pinned commit cf19179e8e2f via AST symbol inspection, docs, examples, tests, and CHANGES.md. Upstream PRs or external ecosystem plugins beyond this commit are not exhaustively verifiable offline."
+      },
+      "scores": {
+        "feature_distinctness": 0.0,
+        "implementation_feasibility": 0.0,
+        "user_value": 0.0,
+        "testability": 0.0,
+        "repository_fit": 0.0,
+        "novelty_evidence": 0.0,
+        "regression_safety": 0.0,
+        "diversity_penalty": 0.0,
+        "total_score": 0.0
+      },
+      "selected": false,
+      "decision_reason": "Too similar to previously accepted proposal(s): ['feat-json-param-type'] (similarity >= 0.42)."
+    },
+    {
+      "rank": 0,
+      "task_dir_name": "",
+      "proposal": {
+        "feature_id": "feat-vague-smart-ui",
+        "title": "Intelligent Adaptive Terminal UX",
+        "slug": "vague_smart_ui",
+        "extension_point": "interactive_prompting",
+        "problem_statement": "Make terminal output feel smarter automatically.",
+        "expected_behavior": "Adapt formatting dynamically depending on user intent.",
+        "proposed_api": [],
+        "target_modules": [
+          "src/click/termui.py"
+        ],
+        "relevant_existing_tests": [],
+        "acceptance_criteria": [],
+        "regression_risks": [],
+        "estimated_complexity": "high",
+        "is_bug_fix": false,
+        "keywords": [
+          "smart",
+          "adaptive"
+        ],
+        "novelty_notes": "Intentionally vague candidate to verify Stage 4 quality gating.",
+        "difficulty": "hard"
+      },
+      "novelty": {
+        "feature_id": "feat-vague-smart-ui",
+        "passed": false,
+        "status": "rejected_untestable",
+        "rejection_reasons": [
+          "Proposal lacks concrete proposed API signatures or deterministic acceptance criteria."
+        ],
+        "api_symbol_hits": [],
+        "evidence_hits": [],
+        "similarity_to_accepted": {},
+        "uncertainty_note": "Verified locally against pinned commit cf19179e8e2f via AST symbol inspection, docs, examples, tests, and CHANGES.md. Upstream PRs or external ecosystem plugins beyond this commit are not exhaustively verifiable offline."
+      },
+      "scores": {
+        "feature_distinctness": 0.0,
+        "implementation_feasibility": 0.0,
+        "user_value": 0.0,
+        "testability": 0.0,
+        "repository_fit": 0.0,
+        "novelty_evidence": 0.0,
+        "regression_safety": 0.0,
+        "diversity_penalty": 0.0,
+        "total_score": 0.0
+      },
+      "selected": false,
+      "decision_reason": "Proposal lacks concrete proposed API signatures or deterministic acceptance criteria."
+    },
+    {
+      "rank": 0,
+      "task_dir_name": "",
+      "proposal": {
+        "feature_id": "feat-aliased-group-prefix",
+        "title": "Command Prefix Matching Subclass",
+        "slug": "aliased_group_prefix",
+        "extension_point": "command_dispatch",
+        "problem_statement": "Allow prefix matching aliases like examples/aliases AliasedGroup.",
+        "expected_behavior": "Group automatically matches unique prefixes of command names.",
+        "proposed_api": [
+          "AliasedGroup.get_command",
+          "AliasedGroup.resolve_command"
+        ],
+        "target_modules": [
+          "src/click/core.py"
+        ],
+        "relevant_existing_tests": [
+          "tests/test_commands.py"
+        ],
+        "acceptance_criteria": [
+          "Match unique command prefixes"
+        ],
+        "regression_risks": [
+          "Ambiguous command lookup"
+        ],
+        "estimated_complexity": "low",
+        "is_bug_fix": false,
+        "keywords": [
+          "aliases",
+          "AliasedGroup",
+          "prefix"
+        ],
+        "novelty_notes": "Duplicates examples/aliases recipe and overlaps feat-command-aliases.",
+        "difficulty": "easy"
+      },
+      "novelty": {
+        "feature_id": "feat-aliased-group-prefix",
+        "passed": true,
+        "status": "novel",
+        "rejection_reasons": [],
+        "api_symbol_hits": [
+          "get_command",
+          "resolve_command"
+        ],
+        "evidence_hits": [
+          {
+            "file": "src/click/core.py",
+            "line": 76,
+            "snippet": "command = multi.get_command(ctx, name)",
+            "category": "source"
+          },
+          {
+            "file": "src/click/core.py",
+            "line": 1790,
+            "snippet": "command = self.get_command(ctx, name)",
+            "category": "source"
+          },
+          {
+            "file": "src/click/core.py",
+            "line": 1959,
+            "snippet": "def get_command(self, ctx: Context, cmd_name: str) -> Command | None:",
+            "category": "source"
+          },
+          {
+            "file": "src/click/core.py",
+            "line": 1984,
+            "snippet": "cmd = self.get_command(ctx, subcommand)",
+            "category": "source"
+          },
+          {
+            "file": "src/click/core.py",
+            "line": 2048,
+            "snippet": "cmd_name, cmd, args = self.resolve_command(ctx, args)",
+            "category": "source"
+          },
+          {
+            "file": "src/click/core.py",
+            "line": 2070,
+            "snippet": "cmd_name, cmd, args = self.resolve_command(ctx, args)",
+            "category": "source"
+          },
+          {
+            "file": "src/click/core.py",
+            "line": 2088,
+            "snippet": "def resolve_command(",
+            "category": "source"
+          },
+          {
+            "file": "src/click/core.py",
+            "line": 2094,
+            "snippet": "cmd = self.get_command(ctx, cmd_name)",
+            "category": "source"
+          },
+          {
+            "file": "src/click/core.py",
+            "line": 2100,
+            "snippet": "cmd = self.get_command(ctx, cmd_name)",
+            "category": "source"
+          },
+          {
+            "file": "src/click/core.py",
+            "line": 2173,
+            "snippet": "def get_command(self, ctx: Context, cmd_name: str) -> Command | None:",
+            "category": "source"
+          },
+          {
+            "file": "src/click/core.py",
+            "line": 2174,
+            "snippet": "rv = super().get_command(ctx, cmd_name)",
+            "category": "source"
+          },
+          {
+            "file": "src/click/core.py",
+            "line": 2180,
+            "snippet": "rv = source.get_command(ctx, cmd_name)",
+            "category": "source"
+          }
+        ],
+        "similarity_to_accepted": {
+          "feat-command-aliases": 0.145
+        },
+        "uncertainty_note": "Verified locally against pinned commit cf19179e8e2f via AST symbol inspection, docs, examples, tests, and CHANGES.md. Upstream PRs or external ecosystem plugins beyond this commit are not exhaustively verifiable offline."
+      },
+      "scores": {
+        "feature_distinctness": 0.95,
+        "implementation_feasibility": 0.78,
+        "user_value": 0.72,
+        "testability": 0.63,
+        "repository_fit": 0.94,
+        "novelty_evidence": 0.75,
+        "regression_safety": 0.88,
+        "diversity_penalty": 0.25,
+        "total_score": 0.5592
+      },
+      "selected": false,
+      "decision_reason": "Not selected in top 5 (score=0.5592, penalty=0.25 for repeated extension_point=command_dispatch)."
+    },
+    {
+      "rank": 0,
+      "task_dir_name": "",
+      "proposal": {
+        "feature_id": "feat-json-param-type",
+        "title": "JSON Parameter Type",
+        "slug": "json_param_type",
+        "extension_point": "param_types",
+        "problem_statement": "Provide a built-in ParamType that parses JSON strings.",
+        "expected_behavior": "Add click.types.JsonParamType / click.JSON.",
+        "proposed_api": [
+          "click.types.JsonParamType",
+          "click.JSON"
+        ],
+        "target_modules": [
+          "src/click/types.py",
+          "src/click/__init__.py"
+        ],
+        "relevant_existing_tests": [
+          "tests/test_types/test_Choice.py",
+          "tests/test_types/test_convert_type.py",
+          "tests/test_types/test_File.py",
+          "tests/test_types/test_FloatRange.py",
+          "tests/test_types/test_FuncParamType.py",
+          "tests/test_types/test_IntRange.py",
+          "tests/test_types/test_ParamType.py",
+          "tests/test_types/test_Path.py"
+        ],
+        "acceptance_criteria": [
+          "Parses valid JSON, fails with BadParameter on invalid JSON"
+        ],
+        "regression_risks": [
+          "Lazy import of json required for test_imports.py"
+        ],
+        "estimated_complexity": "low",
+        "is_bug_fix": false,
+        "keywords": [
+          "JsonParamType",
+          "JSON",
+          "param_type"
+        ],
+        "novelty_notes": "Prototype candidate from v1 pack.",
+        "difficulty": "easy"
+      },
+      "novelty": {
+        "feature_id": "feat-json-param-type",
+        "passed": true,
+        "status": "novel",
+        "rejection_reasons": [],
+        "api_symbol_hits": [],
+        "evidence_hits": [],
+        "similarity_to_accepted": {
+          "feat-command-aliases": 0.03,
+          "feat-aliased-group-prefix": 0.0,
+          "feat-option-constraints": 0.026,
+          "feat-retry-prompts": 0.032,
+          "feat-config-integration": 0.046,
+          "feat-lifecycle-hooks": 0.018
+        },
+        "uncertainty_note": "Verified locally against pinned commit cf19179e8e2f via AST symbol inspection, docs, examples, tests, and CHANGES.md. Upstream PRs or external ecosystem plugins beyond this commit are not exhaustively verifiable offline."
+      },
+      "scores": {
+        "feature_distinctness": 0.55,
+        "implementation_feasibility": 0.78,
+        "user_value": 0.72,
+        "testability": 0.63,
+        "repository_fit": 0.94,
+        "novelty_evidence": 0.95,
+        "regression_safety": 0.88,
+        "diversity_penalty": 0.0,
+        "total_score": 0.7412
+      },
+      "selected": false,
+      "decision_reason": "Not selected in top 5 (score=0.7412, penalty=0.0 for repeated extension_point=param_types)."
+    }
+  ]
+}

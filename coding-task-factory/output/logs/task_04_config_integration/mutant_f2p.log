@@ -1,0 +1,26 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\Ellur Gowrav\coding-task-factory
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.9
+collected 6 items
+
+..\..\..\generated_tasks\task_04_config_integration\tests\test_feature.py . [ 16%]
+.F...                                                                    [100%]
+
+================================== FAILURES ===================================
+________________ test_context_apply_config_merge_and_override _________________
+..\..\..\generated_tasks\task_04_config_integration\tests\test_feature.py:59: in test_context_apply_config_merge_and_override
+    assert ctx.default_map == {"port": 5000, "host": "localhost", "sub": {"a": 1, "b": 3}}
+E   AssertionError: assert {'port': 8000...: 'localhost'} == {'port': 5000...': 1, 'b': 3}}
+E     
+E     Omitting 1 identical items, use -vv to show
+E     Differing items:
+E     {'port': 8000} != {'port': 5000}
+E     {'sub': {'a': 2, 'b': 3}} != {'sub': {'a': 1, 'b': 3}}
+E     Use -v to get more diff
+- generated xml file: C:\Users\Ellur Gowrav\coding-task-factory\output\logs\task_04_config_integration\mutant_f2p.xml -
+=========================== short test summary info ===========================
+FAILED ..\..\..\generated_tasks\task_04_config_integration\tests\test_feature.py::test_context_apply_config_merge_and_override
+========================= 1 failed, 5 passed in 1.04s =========================
+

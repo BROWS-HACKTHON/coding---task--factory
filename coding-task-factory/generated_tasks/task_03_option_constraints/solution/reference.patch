@@ -1,0 +1,301 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..6692865 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -8,6 +8,11 @@ composable.
+ from __future__ import annotations
+ 
+ from .core import Argument as Argument
++from .core import Conflicts as Conflicts
++from .core import MutuallyExclusive as MutuallyExclusive
++from .core import OptionConstraint as OptionConstraint
++from .core import RequiredTogether as RequiredTogether
++from .core import Requires as Requires
+ from .core import Command as Command
+ from .core import CommandCollection as CommandCollection
+ from .core import Context as Context
+@@ -17,6 +22,7 @@ from .core import Parameter as Parameter
+ from .core import ParameterSource as ParameterSource
+ from .decorators import argument as argument
+ from .decorators import command as command
++from .decorators import constraint as constraint
+ from .decorators import confirmation_option as confirmation_option
+ from .decorators import custom_version_option as custom_version_option
+ from .decorators import group as group
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..14daf65 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -957,6 +957,184 @@ class Context:
+         return self._parameter_source.get(name)
+ 
+ 
++class OptionConstraint(ABC):
++    """Base class for declarative cross-parameter constraints on a :class:`Command`."""
++
++    @abstractmethod
++    def validate(
++        self, ctx: Context, params_by_name: dict[str, Parameter]
++    ) -> None:
++        """Validate constraint against parsed parameters in *ctx*."""
++
++    @staticmethod
++    def _ensure_known(
++        names: cabc.Sequence[str], params_by_name: dict[str, Parameter]
++    ) -> None:
++        for name in names:
++            if name not in params_by_name:
++                raise ValueError(
++                    f"Unknown parameter {name!r} referenced in option constraint."
++                )
++
++    @staticmethod
++    def _is_provided(ctx: Context, name: str) -> bool:
++        source = ctx.get_parameter_source(name)
++        return source is not None and source is not ParameterSource.DEFAULT
++
++    @staticmethod
++    def _format_option_name(
++        name: str, params_by_name: dict[str, Parameter]
++    ) -> str:
++        param = params_by_name.get(name)
++        if param is not None and param.opts:
++            return param.opts[0]
++        return name
++
++
++class MutuallyExclusive(OptionConstraint):
++    """Require that at most one (or exactly one if *required=True*) option is provided."""
++
++    def __init__(
++        self,
++        *options: str,
++        required: bool = False,
++        message: str | None = None,
++    ) -> None:
++        if len(options) < 2:
++            raise ValueError(
++                "MutuallyExclusive requires at least two parameter names."
++            )
++        self.options = tuple(dict.fromkeys(options))
++        self.required = required
++        self.message = message
++
++    def validate(
++        self, ctx: Context, params_by_name: dict[str, Parameter]
++    ) -> None:
++        self._ensure_known(self.options, params_by_name)
++        provided = [name for name in self.options if self._is_provided(ctx, name)]
++        if len(provided) > 1:
++            labels = ", ".join(
++                self._format_option_name(n, params_by_name) for n in provided
++            )
++            raise UsageError(
++                self.message
++                or f"Options {labels} are mutually exclusive and cannot be used together.",
++                ctx=ctx,
++            )
++        if self.required and not provided:
++            labels = ", ".join(
++                self._format_option_name(n, params_by_name) for n in self.options
++            )
++            raise UsageError(
++                self.message
++                or f"Exactly one of the mutually exclusive options ({labels}) is required.",
++                ctx=ctx,
++            )
++
++
++class RequiredTogether(OptionConstraint):
++    """Require that either none or all of *options* are provided together."""
++
++    def __init__(self, *options: str, message: str | None = None) -> None:
++        if len(options) < 2:
++            raise ValueError(
++                "RequiredTogether requires at least two parameter names."
++            )
++        self.options = tuple(dict.fromkeys(options))
++        self.message = message
++
++    def validate(
++        self, ctx: Context, params_by_name: dict[str, Parameter]
++    ) -> None:
++        self._ensure_known(self.options, params_by_name)
++        provided = [name for name in self.options if self._is_provided(ctx, name)]
++        if 0 < len(provided) < len(self.options):
++            missing = [n for n in self.options if n not in provided]
++            labels = ", ".join(
++                self._format_option_name(n, params_by_name) for n in missing
++            )
++            raise UsageError(
++                self.message
++                or f"All options in this group must be provided together; missing: {labels}.",
++                ctx=ctx,
++            )
++
++
++class Requires(OptionConstraint):
++    """Require *requires* options whenever *option* is explicitly provided."""
++
++    def __init__(
++        self,
++        option: str,
++        requires: str | cabc.Sequence[str],
++        message: str | None = None,
++    ) -> None:
++        req_seq = (requires,) if isinstance(requires, str) else tuple(requires)
++        if not req_seq:
++            raise ValueError("Requires must specify at least one required option.")
++        self.option = option
++        self.requires = req_seq
++        self.message = message
++
++    def validate(
++        self, ctx: Context, params_by_name: dict[str, Parameter]
++    ) -> None:
++        self._ensure_known((self.option, *self.requires), params_by_name)
++        if not self._is_provided(ctx, self.option):
++            return
++        missing = [n for n in self.requires if not self._is_provided(ctx, n)]
++        if missing:
++            opt_label = self._format_option_name(self.option, params_by_name)
++            missing_labels = ", ".join(
++                self._format_option_name(n, params_by_name) for n in missing
++            )
++            raise UsageError(
++                self.message
++                or f"Option {opt_label} requires option(s): {missing_labels}.",
++                ctx=ctx,
++            )
++
++
++class Conflicts(OptionConstraint):
++    """Forbid *conflicts_with* options whenever *option* is explicitly provided."""
++
++    def __init__(
++        self,
++        option: str,
++        conflicts_with: str | cabc.Sequence[str],
++        message: str | None = None,
++    ) -> None:
++        conf_seq = (
++            (conflicts_with,)
++            if isinstance(conflicts_with, str)
++            else tuple(conflicts_with)
++        )
++        if not conf_seq:
++            raise ValueError("Conflicts must specify at least one conflicting option.")
++        self.option = option
++        self.conflicts_with = conf_seq
++        self.message = message
++
++    def validate(
++        self, ctx: Context, params_by_name: dict[str, Parameter]
++    ) -> None:
++        self._ensure_known((self.option, *self.conflicts_with), params_by_name)
++        if not self._is_provided(ctx, self.option):
++            return
++        present = [n for n in self.conflicts_with if self._is_provided(ctx, n)]
++        if present:
++            opt_label = self._format_option_name(self.option, params_by_name)
++            present_labels = ", ".join(
++                self._format_option_name(n, params_by_name) for n in present
++            )
++            raise UsageError(
++                self.message
++                or f"Option {opt_label} conflicts with option(s): {present_labels}.",
++                ctx=ctx,
++            )
++
++
+ class Command:
+     """Commands are the basic building block of command line interfaces in
+     Click.  A basic command handles command line parsing and might dispatch
+@@ -1032,6 +1210,7 @@ class Command:
+     no_args_is_help: bool
+     hidden: bool
+     deprecated: bool | str
++    constraints: list[OptionConstraint]
+ 
+     def __init__(
+         self,
+@@ -1047,6 +1226,7 @@ class Command:
+         no_args_is_help: bool = False,
+         hidden: bool = False,
+         deprecated: bool | str = False,
++        constraints: cabc.Sequence[OptionConstraint] | None = None,
+     ) -> None:
+         #: the name the command thinks it has.  Upon registering a command
+         #: on a :class:`Group` the group will default the command name
+@@ -1076,6 +1256,7 @@ class Command:
+         self.no_args_is_help = no_args_is_help
+         self.hidden = hidden
+         self.deprecated = deprecated
++        self.constraints = list(constraints or [])
+ 
+     def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:
+         return {
+@@ -1384,6 +1565,13 @@ class Command:
+             if value is UNSET:
+                 ctx.params[name] = None
+ 
++        if self.constraints and not ctx.resilient_parsing:
++            params_by_name = {
++                param.name: param for param in self.get_params(ctx) if param.name
++            }
++            for constraint_obj in self.constraints:
++                constraint_obj.validate(ctx, params_by_name)
++
+         if args and not ctx.allow_extra_args and not ctx.resilient_parsing:
+             ctx.fail(
+                 ngettext(
+diff --git a/src/click/decorators.py b/src/click/decorators.py
+index 0c7b6c4..3031aa7 100644
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -10,6 +10,7 @@ from .core import Command
+ from .core import Context
+ from .core import Group
+ from .core import Option
++from .core import OptionConstraint
+ from .core import Parameter
+ from .globals import get_current_context
+ from .utils import echo
+@@ -221,6 +222,18 @@ def command(
+         attr_params = attrs.pop("params", None)
+         params = attr_params if attr_params is not None else []
+ 
++        attr_constraints = attrs.pop("constraints", None)
++        constraints_list = list(attr_constraints) if attr_constraints is not None else []
++        try:
++            decorator_constraints = f.__click_constraints__  # type: ignore
++        except AttributeError:
++            pass
++        else:
++            del f.__click_constraints__  # type: ignore
++            constraints_list.extend(reversed(decorator_constraints))
++        if constraints_list:
++            attrs["constraints"] = constraints_list
++
+         try:
+             decorator_params = f.__click_params__  # type: ignore
+         except AttributeError:
+@@ -623,3 +636,18 @@ def help_option(*param_decls: str, **kwargs: t.Any) -> t.Callable[[FC], FC]:
+     kwargs.setdefault("callback", show_help)
+ 
+     return option(*param_decls, **kwargs)
++
++
++def constraint(*constraints: OptionConstraint) -> t.Callable[[FC], FC]:
++    """Attach one or more declarative :class:`~click.OptionConstraint` objects to a command."""
++
++    def decorator(f: FC) -> FC:
++        if isinstance(f, Command):
++            f.constraints.extend(constraints)
++        else:
++            if not hasattr(f, "__click_constraints__"):
++                f.__click_constraints__ = []  # type: ignore
++            f.__click_constraints__.extend(reversed(constraints))  # type: ignore
++        return f
++
++    return decorator

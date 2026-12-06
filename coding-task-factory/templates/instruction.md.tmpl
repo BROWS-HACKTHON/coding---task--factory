@@ -1,0 +1,18 @@
+# {{ title }}
+
+## Repository Context
+- Target Project: `{{ package_name }}` (`{{ repository_url }}`)
+- Base Commit: `{{ base_commit }}`
+- License: `{{ license }}`
+- Language / Test Runner: `{{ language }}` / `{{ test_framework }}`
+
+## Problem Statement
+{{ problem_statement }}
+
+{{ instruction_details }}
+
+## Implementation Constraints
+- Modify the repository in `/app` starting cleanly from commit `{{ base_commit }}`.
+- Preserve all existing public APIs, CLI behavior, `to_info_dict()` schemas, and light top-level import behavior (`tests/test_imports.py`).
+- Ensure your implementation introduces no Python warnings under Click's strict `filterwarnings = ["error"]` pytest configuration.
+- Do not modify existing Click regression tests merely to force passing behavior.

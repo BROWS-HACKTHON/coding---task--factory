@@ -1,0 +1,27 @@
+  1/1 Mean: 0.000 ---------------------------------------- 0:00:13 0:00:00
+adhoc • nop
+┌────────┬────────────┬───────┐
+│ Trials │ Exceptions │  Mean │
+├────────┼────────────┼───────┤
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┌────────┬───────┐
+│ Reward │ Count │
+├────────┼───────┤
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 13s
+Results written to C:\Users\Ellur 
+Gowrav\coding-task-factory\output\harbor_trials\task_03_option_constraints\nop\
+2026-12-04__20-21-06\result.json
+Inspect results by running `harbor view C:\Users\Ellur 
+Gowrav\coding-task-factory\output\harbor_trials\task_03_option_constraints\nop`
+Share results by running `harbor upload C:\Users\Ellur 
+Gowrav\coding-task-factory\output\harbor_trials\task_03_option_constraints\nop\
+2026-12-04__20-21-06`
+
+
+--- STDERR ---

@@ -1,0 +1,13 @@
+{
+  "started_at": "2026-12-04T14:48:20.334249+00:00",
+  "finished_at": "2026-12-04T14:53:50.046243+00:00",
+  "duration_sec": 329.71,
+  "total_candidates_discovered": 11,
+  "novelty_passed_count": 7,
+  "novelty_rejected_count": 4,
+  "tasks_generated": 5,
+  "tasks_validated_local": 5,
+  "harbor_nop_passed": 5,
+  "harbor_oracle_passed": 5,
+  "extra": {}
+}

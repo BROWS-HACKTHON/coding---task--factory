@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="8" skipped="0" tests="8" time="0.246" timestamp="2026-12-04T20:19:43.209932+05:30" hostname="LAPTOP-B1U8HGSV"><testcase classname="generated_tasks.task_02_retry_prompts.tests.test_feature" name="test_prompt_succeeds_within_retry_limit" time="0.001"><failure message="assert 1 == 0&#10; +  where 1 = &lt;Result TypeError(&quot;prompt() got an unexpected keyword argument 'max_retries'&quot;)&gt;.exit_code">..\..\..\generated_tasks\task_02_retry_prompts\tests\test_feature.py:22: in test_prompt_succeeds_within_retry_limit
+    assert res.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = &lt;Result TypeError("prompt() got an unexpected keyword argument 'max_retries'")&gt;.exit_code</failure></testcase><testcase classname="generated_tasks.task_02_retry_prompts.tests.test_feature" name="test_prompt_exhausts_retries_and_fails" time="0.001"><failure message="assert 1 == 2&#10; +  where 1 = &lt;Result TypeError(&quot;prompt() got an unexpected keyword argument 'max_retries'&quot;)&gt;.exit_code">..\..\..\generated_tasks\task_02_retry_prompts\tests\test_feature.py:32: in test_prompt_exhausts_retries_and_fails
+    assert res.exit_code == 2
+E   assert 1 == 2
+E    +  where 1 = &lt;Result TypeError("prompt() got an unexpected keyword argument 'max_retries'")&gt;.exit_code</failure></testcase><testcase classname="generated_tasks.task_02_retry_prompts.tests.test_feature" name="test_prompt_zero_retries_fails_immediately" time="0.001"><failure message="assert 1 == 2&#10; +  where 1 = &lt;Result TypeError(&quot;prompt() got an unexpected keyword argument 'max_retries'&quot;)&gt;.exit_code">..\..\..\generated_tasks\task_02_retry_prompts\tests\test_feature.py:42: in test_prompt_zero_retries_fails_immediately
+    assert res.exit_code == 2
+E   assert 1 == 2
+E    +  where 1 = &lt;Result TypeError("prompt() got an unexpected keyword argument 'max_retries'")&gt;.exit_code</failure></testcase><testcase classname="generated_tasks.task_02_retry_prompts.tests.test_feature" name="test_prompt_negative_retries_raises_value_error" time="0.000"><failure message="TypeError: prompt() got an unexpected keyword argument 'max_retries'">..\..\..\generated_tasks\task_02_retry_prompts\tests\test_feature.py:47: in test_prompt_negative_retries_raises_value_error
+    click.prompt("Name", max_retries=-1)
+E   TypeError: prompt() got an unexpected keyword argument 'max_retries'</failure></testcase><testcase classname="generated_tasks.task_02_retry_prompts.tests.test_feature" name="test_prompt_confirmation_mismatch_counts_against_retries" time="0.001"><failure message="assert 1 == 2&#10; +  where 1 = &lt;Result TypeError(&quot;prompt() got an unexpected keyword argument 'max_retries'&quot;)&gt;.exit_code">..\..\..\generated_tasks\task_02_retry_prompts\tests\test_feature.py:66: in test_prompt_confirmation_mismatch_counts_against_retries
+    assert res_fail.exit_code == 2
+E   assert 1 == 2
+E    +  where 1 = &lt;Result TypeError("prompt() got an unexpected keyword argument 'max_retries'")&gt;.exit_code</failure></testcase><testcase classname="generated_tasks.task_02_retry_prompts.tests.test_feature" name="test_prompt_hidden_input_masks_secret_on_retry_error" time="0.001"><failure message="assert 1 == 2&#10; +  where 1 = &lt;Result TypeError(&quot;prompt() got an unexpected keyword argument 'max_retries'&quot;)&gt;.exit_code">..\..\..\generated_tasks\task_02_retry_prompts\tests\test_feature.py:79: in test_prompt_hidden_input_masks_secret_on_retry_error
+    assert res.exit_code == 2
+E   assert 1 == 2
+E    +  where 1 = &lt;Result TypeError("prompt() got an unexpected keyword argument 'max_retries'")&gt;.exit_code</failure></testcase><testcase classname="generated_tasks.task_02_retry_prompts.tests.test_feature" name="test_confirm_retry_limits_and_abort" time="0.001"><failure message="assert 1 == 0&#10; +  where 1 = &lt;Result TypeError(&quot;confirm() got an unexpected keyword argument 'max_retries'&quot;)&gt;.exit_code">..\..\..\generated_tasks\task_02_retry_prompts\tests\test_feature.py:90: in test_confirm_retry_limits_and_abort
+    assert res_ok.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = &lt;Result TypeError("confirm() got an unexpected keyword argument 'max_retries'")&gt;.exit_code</failure></testcase><testcase classname="generated_tasks.task_02_retry_prompts.tests.test_feature" name="test_option_prompt_forwards_max_retries" time="0.000"><failure message="TypeError: Parameter.__init__() got an unexpected keyword argument 'max_retries'">..\..\..\generated_tasks\task_02_retry_prompts\tests\test_feature.py:105: in test_option_prompt_forwards_max_retries
+    @click.option("--flag", is_flag=True, prompt="Enable", default=None, max_retries=1)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'max_retries'</failure></testcase></testsuite></testsuites>

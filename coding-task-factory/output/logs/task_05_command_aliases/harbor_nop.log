@@ -1,0 +1,27 @@
+  1/1 Mean: 0.000 ---------------------------------------- 0:00:12 0:00:00
+adhoc • nop
+┌────────┬────────────┬───────┐
+│ Trials │ Exceptions │  Mean │
+├────────┼────────────┼───────┤
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┌────────┬───────┐
+│ Reward │ Count │
+├────────┼───────┤
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 12s
+Results written to C:\Users\Ellur 
+Gowrav\coding-task-factory\output\harbor_trials\task_05_command_aliases\nop\202
+6-12-04__20-23-11\result.json
+Inspect results by running `harbor view C:\Users\Ellur 
+Gowrav\coding-task-factory\output\harbor_trials\task_05_command_aliases\nop`
+Share results by running `harbor upload C:\Users\Ellur 
+Gowrav\coding-task-factory\output\harbor_trials\task_05_command_aliases\nop\202
+6-12-04__20-23-11`
+
+
+--- STDERR ---

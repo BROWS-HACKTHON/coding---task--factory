@@ -1,0 +1,8 @@
+[
+  "tests/test_feature.py::test_command_hooks_execution_order_and_return_value",
+  "tests/test_feature.py::test_before_hook_error_skips_body_and_after_runs_on_error",
+  "tests/test_feature.py::test_body_and_after_error_trigger_on_error",
+  "tests/test_feature.py::test_group_and_subcommand_hook_ordering",
+  "tests/test_feature.py::test_subcommand_error_propagates_to_group_on_error",
+  "tests/test_feature.py::test_help_exit_zero_does_not_trigger_on_error"
+]

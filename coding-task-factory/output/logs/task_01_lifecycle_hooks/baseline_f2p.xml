@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="6" skipped="0" tests="6" time="0.384" timestamp="2026-12-04T20:18:37.409588+05:30" hostname="LAPTOP-B1U8HGSV"><testcase classname="generated_tasks.task_01_lifecycle_hooks.tests.test_feature" name="test_command_hooks_execution_order_and_return_value" time="0.001"><failure message="AttributeError: 'Command' object has no attribute 'before_invoke'">..\..\..\generated_tasks\task_01_lifecycle_hooks\tests\test_feature.py:23: in test_command_hooks_execution_order_and_return_value
+    @greet.before_invoke
+     ^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Command' object has no attribute 'before_invoke'</failure></testcase><testcase classname="generated_tasks.task_01_lifecycle_hooks.tests.test_feature" name="test_before_hook_error_skips_body_and_after_runs_on_error" time="0.001"><failure message="TypeError: Command.__init__() got an unexpected keyword argument 'before_invoke'">..\..\..\generated_tasks\task_01_lifecycle_hooks\tests\test_feature.py:62: in test_before_hook_error_skips_body_and_after_runs_on_error
+    @click.command(before_invoke=bad_before, on_error=on_err)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'before_invoke'</failure></testcase><testcase classname="generated_tasks.task_01_lifecycle_hooks.tests.test_feature" name="test_body_and_after_error_trigger_on_error" time="0.001"><failure message="TypeError: Command.__init__() got an unexpected keyword argument 'on_error'">..\..\..\generated_tasks\task_01_lifecycle_hooks\tests\test_feature.py:79: in test_body_and_after_error_trigger_on_error
+    @click.command(
+src\click\decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'on_error'</failure></testcase><testcase classname="generated_tasks.task_01_lifecycle_hooks.tests.test_feature" name="test_group_and_subcommand_hook_ordering" time="0.001"><failure message="TypeError: Command.__init__() got an unexpected keyword argument 'before_invoke'">..\..\..\generated_tasks\task_01_lifecycle_hooks\tests\test_feature.py:110: in test_group_and_subcommand_hook_ordering
+    @click.group(
+src\click\decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:1743: in __init__
+    super().__init__(name, **kwargs)
+E   TypeError: Command.__init__() got an unexpected keyword argument 'before_invoke'</failure></testcase><testcase classname="generated_tasks.task_01_lifecycle_hooks.tests.test_feature" name="test_subcommand_error_propagates_to_group_on_error" time="0.000"><failure message="TypeError: Command.__init__() got an unexpected keyword argument 'on_error'">..\..\..\generated_tasks\task_01_lifecycle_hooks\tests\test_feature.py:147: in test_subcommand_error_propagates_to_group_on_error
+    @click.group(on_error=lambda ctx, exc: trace.append(f"grp:{exc}"))
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:1743: in __init__
+    super().__init__(name, **kwargs)
+E   TypeError: Command.__init__() got an unexpected keyword argument 'on_error'</failure></testcase><testcase classname="generated_tasks.task_01_lifecycle_hooks.tests.test_feature" name="test_help_exit_zero_does_not_trigger_on_error" time="0.000"><failure message="TypeError: Command.__init__() got an unexpected keyword argument 'on_error'">..\..\..\generated_tasks\task_01_lifecycle_hooks\tests\test_feature.py:163: in test_help_exit_zero_does_not_trigger_on_error
+    @click.command(on_error=lambda ctx, exc: errors.append(exc))
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'on_error'</failure></testcase></testsuite></testsuites>

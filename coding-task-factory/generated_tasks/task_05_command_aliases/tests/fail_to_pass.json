@@ -1,0 +1,11 @@
+[
+  "tests/test_feature.py::test_command_aliases_attribute_normalized",
+  "tests/test_feature.py::test_invalid_empty_alias_raises",
+  "tests/test_feature.py::test_invoke_canonical_and_alias_names",
+  "tests/test_feature.py::test_list_commands_returns_canonical_only",
+  "tests/test_feature.py::test_add_command_extra_aliases_and_group_init",
+  "tests/test_feature.py::test_alias_collision_detection",
+  "tests/test_feature.py::test_help_displays_aliases_and_skips_hidden",
+  "tests/test_feature.py::test_alias_with_subgroup_and_token_normalize",
+  "tests/test_feature.py::test_alias_chain_and_shell_completion"
+]

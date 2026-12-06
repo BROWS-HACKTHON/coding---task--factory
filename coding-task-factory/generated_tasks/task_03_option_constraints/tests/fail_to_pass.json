@@ -1,0 +1,9 @@
+[
+  "tests/test_feature.py::test_mutually_exclusive_basic_and_default_flag",
+  "tests/test_feature.py::test_mutually_exclusive_required_and_help",
+  "tests/test_feature.py::test_required_together",
+  "tests/test_feature.py::test_requires_and_conflicts",
+  "tests/test_feature.py::test_envvar_and_default_map_sources_count_as_provided",
+  "tests/test_feature.py::test_custom_error_message_and_group_constraints",
+  "tests/test_feature.py::test_invalid_constraint_definitions_and_resilient_parsing"
+]

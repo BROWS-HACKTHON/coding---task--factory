@@ -1,0 +1,41 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\Ellur Gowrav\coding-task-factory
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.9
+collected 7 items
+
+..\..\..\generated_tasks\task_03_option_constraints\tests\test_feature.py F [ 14%]
+FFF...                                                                   [100%]
+
+================================== FAILURES ===================================
+_______________ test_mutually_exclusive_basic_and_default_flag ________________
+..\..\..\generated_tasks\task_03_option_constraints\tests\test_feature.py:24: in test_mutually_exclusive_basic_and_default_flag
+    assert r_none.exit_code == 0
+E   assert 2 == 0
+E    +  where 2 = <Result SystemExit(2)>.exit_code
+__________________ test_mutually_exclusive_required_and_help __________________
+..\..\..\generated_tasks\task_03_option_constraints\tests\test_feature.py:52: in test_mutually_exclusive_required_and_help
+    assert r_ok.exit_code == 0
+E   assert 2 == 0
+E    +  where 2 = <Result SystemExit(2)>.exit_code
+___________________________ test_required_together ____________________________
+..\..\..\generated_tasks\task_03_option_constraints\tests\test_feature.py:68: in test_required_together
+    assert partial.exit_code == 2
+E   assert 0 == 2
+E    +  where 0 = <Result okay>.exit_code
+_________________________ test_requires_and_conflicts _________________________
+..\..\..\generated_tasks\task_03_option_constraints\tests\test_feature.py:82: in test_requires_and_conflicts
+    assert runner.invoke(serve, []).exit_code == 0
+E   assert 2 == 0
+E    +  where 2 = <Result SystemExit(2)>.exit_code
+E    +    where <Result SystemExit(2)> = invoke(<Command serve>, [])
+E    +      where invoke = <click.testing.CliRunner object at 0x0000026B425F2190>.invoke
+- generated xml file: C:\Users\Ellur Gowrav\coding-task-factory\output\logs\task_03_option_constraints\mutant_f2p.xml -
+=========================== short test summary info ===========================
+FAILED ..\..\..\generated_tasks\task_03_option_constraints\tests\test_feature.py::test_mutually_exclusive_basic_and_default_flag
+FAILED ..\..\..\generated_tasks\task_03_option_constraints\tests\test_feature.py::test_mutually_exclusive_required_and_help
+FAILED ..\..\..\generated_tasks\task_03_option_constraints\tests\test_feature.py::test_required_together
+FAILED ..\..\..\generated_tasks\task_03_option_constraints\tests\test_feature.py::test_requires_and_conflicts
+========================= 4 failed, 3 passed in 0.89s =========================
+

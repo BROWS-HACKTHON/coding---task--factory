@@ -1,0 +1,10 @@
+[
+  "tests/test_feature.py::test_prompt_succeeds_within_retry_limit",
+  "tests/test_feature.py::test_prompt_exhausts_retries_and_fails",
+  "tests/test_feature.py::test_prompt_zero_retries_fails_immediately",
+  "tests/test_feature.py::test_prompt_negative_retries_raises_value_error",
+  "tests/test_feature.py::test_prompt_confirmation_mismatch_counts_against_retries",
+  "tests/test_feature.py::test_prompt_hidden_input_masks_secret_on_retry_error",
+  "tests/test_feature.py::test_confirm_retry_limits_and_abort",
+  "tests/test_feature.py::test_option_prompt_forwards_max_retries"
+]

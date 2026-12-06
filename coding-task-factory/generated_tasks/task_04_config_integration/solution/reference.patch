@@ -1,0 +1,186 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..4c8383f 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -17,6 +17,7 @@ from .core import Parameter as Parameter
+ from .core import ParameterSource as ParameterSource
+ from .decorators import argument as argument
+ from .decorators import command as command
++from .decorators import config_option as config_option
+ from .decorators import confirmation_option as confirmation_option
+ from .decorators import custom_version_option as custom_version_option
+ from .decorators import group as group
+@@ -70,6 +71,7 @@ from .types import UUID as UUID
+ from .utils import echo as echo
+ from .utils import format_filename as format_filename
+ from .utils import get_app_dir as get_app_dir
++from .utils import load_config as load_config
+ from .utils import open_file as open_file
+ 
+ 
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..3554c57 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -762,6 +762,30 @@ class Context:
+             self.obj = rv = object_type()
+         return rv
+ 
++    def apply_config(
++        self,
++        data: cabc.Mapping[str, t.Any],
++        *,
++        override: bool = False,
++    ) -> dict[str, t.Any]:
++        """Merge configuration mapping *data* into :attr:`default_map`."""
++        if self.default_map is None:
++            self.default_map = {}
++
++        def _merge(target: cabc.MutableMapping[str, t.Any], src: cabc.Mapping[str, t.Any]) -> None:
++            for key, value in src.items():
++                if (
++                    key in target
++                    and isinstance(target[key], abc.MutableMapping)
++                    and isinstance(value, abc.Mapping)
++                ):
++                    _merge(target[key], value)
++                elif override or key not in target:
++                    target[key] = dict(value) if isinstance(value, abc.Mapping) else value
++
++        _merge(self.default_map, data)
++        return dict(self.default_map)
++
+     def _default_map_has(self, name: str | None) -> bool:
+         """Check if :attr:`default_map` contains a real value for ``name``.
+ 
+diff --git a/src/click/decorators.py b/src/click/decorators.py
+index 0c7b6c4..ce6d421 100644
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -1,6 +1,7 @@
+ from __future__ import annotations
+ 
+ import inspect
++import os
+ import typing as t
+ from functools import update_wrapper
+ from gettext import gettext as _
+@@ -623,3 +624,41 @@ def help_option(*param_decls: str, **kwargs: t.Any) -> t.Callable[[FC], FC]:
+     kwargs.setdefault("callback", show_help)
+ 
+     return option(*param_decls, **kwargs)
++
++
++def config_option(
++    *param_decls: str,
++    format: str | None = None,
++    section: str | None = None,
++    override: bool = False,
++    **kwargs: t.Any,
++) -> t.Callable[[FC], FC]:
++    """Pre-configured eager option that loads a configuration file into ``ctx.default_map``."""
++    from .core import ParameterSource
++    from .types import Path as PathType
++    from .utils import load_config
++
++    def _load_config_callback(
++        ctx: Context, param: Parameter, value: t.Any
++    ) -> None:
++        if not value or ctx.resilient_parsing:
++            return
++        source = ctx.get_parameter_source(param.name or "")
++        if (
++            source is ParameterSource.DEFAULT
++            and not param.required
++            and not os.path.isfile(os.fspath(value))
++        ):
++            return
++        data = load_config(value, format=format, section=section)
++        ctx.apply_config(data, override=override)
++
++    if not param_decls:
++        param_decls = ("--config",)
++
++    kwargs.setdefault("type", PathType(dir_okay=False, resolve_path=False))
++    kwargs.setdefault("expose_value", False)
++    kwargs.setdefault("is_eager", True)
++    kwargs.setdefault("help", _("Load option defaults from a configuration file."))
++    kwargs["callback"] = _load_config_callback
++    return option(*param_decls, **kwargs)
+diff --git a/src/click/utils.py b/src/click/utils.py
+index 617ff5e..7c45de7 100644
+--- a/src/click/utils.py
++++ b/src/click/utils.py
+@@ -654,6 +654,72 @@ def _expand_args(
+     return out
+ 
+ 
++def load_config(
++    path: str | os.PathLike[str],
++    *,
++    format: str | None = None,
++    section: str | None = None,
++) -> dict[str, t.Any]:
++    """Load a configuration mapping from a JSON, TOML, or INI file.
++
++    Uses lazy imports for ``json``, ``tomllib``, and ``configparser`` to keep
++    ``import click`` startup lightweight.
++    """
++    import configparser
++    import json
++
++    from .exceptions import BadParameter
++    from .exceptions import FileError
++
++    path_str = os.fspath(path)
++    if not os.path.isfile(path_str):
++        raise FileError(path_str, hint="Configuration file does not exist.")
++
++    fmt = format.lower().lstrip(".") if format else os.path.splitext(path_str)[1].lower().lstrip(".")
++    if fmt == "cfg":
++        fmt = "ini"
++    if fmt not in {"json", "toml", "ini"}:
++        raise BadParameter(f"Unsupported configuration format: {fmt or 'unknown'!r}.")
++
++    try:
++        if fmt == "json":
++            with open(path_str, encoding="utf-8") as f:
++                data = json.load(f)
++        elif fmt == "toml":
++            import tomllib
++
++            with open(path_str, "rb") as f:
++                data = tomllib.load(f)
++        else:
++            parser = configparser.ConfigParser()
++            with open(path_str, encoding="utf-8") as f:
++                parser.read_file(f)
++            data = {sec: dict(parser.items(sec)) for sec in parser.sections()}
++    except Exception as exc:
++        raise BadParameter(
++            f"Failed to parse configuration file {path_str!r}: {exc}"
++        ) from exc
++
++    if not isinstance(data, dict):
++        raise BadParameter("Configuration file root must be a mapping.")
++
++    if section is not None:
++        current: t.Any = data
++        for part in section.split("."):
++            if not isinstance(current, dict) or part not in current:
++                raise BadParameter(
++                    f"Configuration section {section!r} was not found in {path_str!r}."
++                )
++            current = current[part]
++        if not isinstance(current, dict):
++            raise BadParameter(
++                f"Configuration section {section!r} must resolve to a mapping."
++            )
++        return dict(current)
++
++    return dict(data)
++
++
+ def __getattr__(name: str) -> object:
+     import warnings
+ 

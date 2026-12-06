@@ -1,0 +1,67 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\Ellur Gowrav\coding-task-factory
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.9
+collected 8 items
+
+..\..\..\generated_tasks\task_02_retry_prompts\tests\test_feature.py FFF [ 37%]
+FFFFF                                                                    [100%]
+
+================================== FAILURES ===================================
+___________________ test_prompt_succeeds_within_retry_limit ___________________
+..\..\..\generated_tasks\task_02_retry_prompts\tests\test_feature.py:22: in test_prompt_succeeds_within_retry_limit
+    assert res.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("prompt() got an unexpected keyword argument 'max_retries'")>.exit_code
+___________________ test_prompt_exhausts_retries_and_fails ____________________
+..\..\..\generated_tasks\task_02_retry_prompts\tests\test_feature.py:32: in test_prompt_exhausts_retries_and_fails
+    assert res.exit_code == 2
+E   assert 1 == 2
+E    +  where 1 = <Result TypeError("prompt() got an unexpected keyword argument 'max_retries'")>.exit_code
+_________________ test_prompt_zero_retries_fails_immediately __________________
+..\..\..\generated_tasks\task_02_retry_prompts\tests\test_feature.py:42: in test_prompt_zero_retries_fails_immediately
+    assert res.exit_code == 2
+E   assert 1 == 2
+E    +  where 1 = <Result TypeError("prompt() got an unexpected keyword argument 'max_retries'")>.exit_code
+_______________ test_prompt_negative_retries_raises_value_error _______________
+..\..\..\generated_tasks\task_02_retry_prompts\tests\test_feature.py:47: in test_prompt_negative_retries_raises_value_error
+    click.prompt("Name", max_retries=-1)
+E   TypeError: prompt() got an unexpected keyword argument 'max_retries'
+__________ test_prompt_confirmation_mismatch_counts_against_retries ___________
+..\..\..\generated_tasks\task_02_retry_prompts\tests\test_feature.py:66: in test_prompt_confirmation_mismatch_counts_against_retries
+    assert res_fail.exit_code == 2
+E   assert 1 == 2
+E    +  where 1 = <Result TypeError("prompt() got an unexpected keyword argument 'max_retries'")>.exit_code
+____________ test_prompt_hidden_input_masks_secret_on_retry_error _____________
+..\..\..\generated_tasks\task_02_retry_prompts\tests\test_feature.py:79: in test_prompt_hidden_input_masks_secret_on_retry_error
+    assert res.exit_code == 2
+E   assert 1 == 2
+E    +  where 1 = <Result TypeError("prompt() got an unexpected keyword argument 'max_retries'")>.exit_code
+_____________________ test_confirm_retry_limits_and_abort _____________________
+..\..\..\generated_tasks\task_02_retry_prompts\tests\test_feature.py:90: in test_confirm_retry_limits_and_abort
+    assert res_ok.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("confirm() got an unexpected keyword argument 'max_retries'")>.exit_code
+___________________ test_option_prompt_forwards_max_retries ___________________
+..\..\..\generated_tasks\task_02_retry_prompts\tests\test_feature.py:105: in test_option_prompt_forwards_max_retries
+    @click.option("--flag", is_flag=True, prompt="Enable", default=None, max_retries=1)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src\click\core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'max_retries'
+- generated xml file: C:\Users\Ellur Gowrav\coding-task-factory\output\logs\task_02_retry_prompts\baseline_f2p.xml -
+=========================== short test summary info ===========================
+FAILED ..\..\..\generated_tasks\task_02_retry_prompts\tests\test_feature.py::test_prompt_succeeds_within_retry_limit
+FAILED ..\..\..\generated_tasks\task_02_retry_prompts\tests\test_feature.py::test_prompt_exhausts_retries_and_fails
+FAILED ..\..\..\generated_tasks\task_02_retry_prompts\tests\test_feature.py::test_prompt_zero_retries_fails_immediately
+FAILED ..\..\..\generated_tasks\task_02_retry_prompts\tests\test_feature.py::test_prompt_negative_retries_raises_value_error
+FAILED ..\..\..\generated_tasks\task_02_retry_prompts\tests\test_feature.py::test_prompt_confirmation_mismatch_counts_against_retries
+FAILED ..\..\..\generated_tasks\task_02_retry_prompts\tests\test_feature.py::test_prompt_hidden_input_masks_secret_on_retry_error
+FAILED ..\..\..\generated_tasks\task_02_retry_prompts\tests\test_feature.py::test_confirm_retry_limits_and_abort
+FAILED ..\..\..\generated_tasks\task_02_retry_prompts\tests\test_feature.py::test_option_prompt_forwards_max_retries
+============================== 8 failed in 0.36s ==============================
+
